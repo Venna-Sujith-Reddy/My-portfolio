@@ -761,6 +761,35 @@ footer{text-align:center;padding:28px 0 40px;color:var(--muted);font-size:.82rem
 
     </div>
 
+    <!-- Engineering & ML systems strip -->
+    <div class="sechead rv" style="margin-top:64px;margin-bottom:24px">
+      <div class="tag">Engineering &amp; ML systems</div>
+      <h2>Built, tested and measured</h2>
+      <p>Four standalone repositories, each with CI, tests and a README that states the results and the limitations.</p>
+    </div>
+    <div class="fund-grid">
+      <a class="fund rv" href="https://github.com/Venna-Sujith-Reddy/job-queue-cpp" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="12" fill="#EAF4F1"/><path d="M12 14h20M12 22h20M12 30h14" stroke="#0D8F7B" stroke-width="2" stroke-linecap="round"/></svg>
+        <h4>Job Queue (C++17)</h4>
+        <p>Write-ahead log, retries, leases, rate limiting. Tested with TSan/ASan and SIGKILL crash tests; recovers 100k jobs in about 185 ms.</p>
+      </a>
+      <a class="fund rv" href="https://github.com/Venna-Sujith-Reddy/ranking-retrieval-llm-reranker" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="12" fill="#E4F0F7"/><path d="M12 30V20M20 30V14M28 30V24M36 30V18" stroke="#155E8A" stroke-width="3" stroke-linecap="round"/></svg>
+        <h4>Ranking &amp; Retrieval</h4>
+        <p>BM25 baseline vs hybrid retrieval and a learned ranker on SciFact: nDCG@10 0.689 to 0.750. A small LLM reranker gave no significant gain.</p>
+      </a>
+      <a class="fund rv" href="https://github.com/Venna-Sujith-Reddy/ml-inference-service" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="12" fill="#EAF4F1"/><path d="M12 28l6-8 5 5 9-11" stroke="#0D8F7B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>ML Inference Service</h4>
+        <p>FastAPI, Docker, Terraform, Prometheus metrics and a PSI/KS drift monitor. Run and load-tested locally; the AWS config is validated in CI, not deployed.</p>
+      </a>
+      <a class="fund rv" href="https://github.com/Venna-Sujith-Reddy/ab-test-cookie-cats" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="12" fill="#E4F0F7"/><text x="22" y="27" text-anchor="middle" fill="#155E8A" font-size="14" font-family="JetBrains Mono,monospace" font-weight="600">A/B</text></svg>
+        <h4>A/B Test Analysis</h4>
+        <p>Cookie Cats: day-7 retention -0.82 pp (95% CI -1.33 to -0.31). Power analysis, tests and a decision memo.</p>
+      </a>
+    </div>
+
     <!-- Fundamentals strip -->
     <div class="sechead rv" style="margin-top:64px;margin-bottom:24px">
       <div class="tag">From-scratch lab</div>
