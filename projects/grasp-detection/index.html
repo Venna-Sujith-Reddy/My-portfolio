@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grasp detection CNN | Sujith Reddy Venna</title>
+<meta name="description" content="A small CNN that predicts robot grasps from a depth image. First grasp correct on 95% of L shaped parts, against 55% for a PCA baseline.">
+<style>
+  :root { --bg:#0b0f17; --panel:#121826; --line:#243047; --text:#e6ebf5; --dim:#9aa7bd; --accent:#5eead4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  h2 { font-size:18px; margin:28px 0 10px; }
+  .lead { color:var(--dim); margin:0 0 18px; }
+  .media { width:100%; border-radius:10px; border:1px solid var(--line); background:#0a0e15; display:block; }
+  .caption { color:var(--dim); font-size:13px; margin:6px 0 0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:18px 0; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--dim); font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  th { color:var(--dim); font-weight:500; }
+  li { margin:4px 0; }
+  a { color:var(--accent); }
+  .back { display:inline-block; margin-bottom:14px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../">Back to portfolio</a>
+<h1>Grasp detection CNN</h1>
+<p class="lead">A small convolutional network that looks at an overhead depth image and predicts, for every pixel, how good a parallel gripper grasp centred there would be, at what angle and how wide to open. I trained it on simulated scenes and plugged it into my <a href="../robot-pick-and-place/">pick and place robot</a> in place of its hand written detector.</p>
+
+<img class="media" src="example.png" alt="Left: noisy depth image of a box and two L shaped parts. Middle: the network's grasp quality map, bright on the straight bars and dark at the corners. Right: the network's grasps in green across each bar, and the PCA baseline's first grasp in red at the corner of an L.">
+<p class="caption">An unseen test scene. The network rates the straight bars of each L highly and avoids the corners. The PCA baseline aims at the corner of the bottom L, which counts as a miss.</p>
+
+<div class="stats">
+  <div class="stat"><b>95% vs 55%</b><span>first grasp correct on L shaped parts, learned vs PCA</span></div>
+  <div class="stat"><b>120 of 120</b><span>placed with tightly packed L shapes (PCA: 115 of 120)</span></div>
+  <div class="stat"><b>~10 ms</b><span>per image on a CPU, 183K parameters</span></div>
+  <div class="stat"><b>4,000</b><span>training images, labelled automatically in simulation</span></div>
+</div>
+
+<h2>How it works</h2>
+<ul>
+  <li><b>Data:</b> random scenes of boxes, cylinders and L shaped parts are rendered in MuJoCo with 1 mm depth noise. Labels come from the known object poses: the middle of each straight bar is a good grasp if neither open finger would land on anything. No image was labelled by hand.</li>
+  <li><b>Network:</b> a GG-CNN style encoder decoder with skip connections and dilated convolutions. Four outputs per pixel: quality, cos 2a, sin 2a and width.</li>
+  <li><b>Why 2a:</b> a parallel gripper at 10 degrees is the same grasp as at 190 degrees. Predicting the doubled angle makes those two identical, so the loss stops punishing correct answers.</li>
+  <li><b>Training:</b> weighted cross entropy for quality (good pixels are about 1% of the image), squared error for angle and width on good pixels only, rotation and mirror augmentation with the angle labels transformed to match.</li>
+</ul>
+
+<h2>Measured results</h2>
+<p>Offline, 300 unseen scenes per row, 3 objects each. "First grasp" is the one the robot would actually try.</p>
+<table>
+  <tr><th>Scenes</th><th>Learned: first grasp correct</th><th>PCA: first grasp correct</th></tr>
+  <tr><td>Boxes and a cylinder, spaced</td><td>95.7%</td><td>95.7%</td></tr>
+  <tr><td>With L shapes, spaced</td><td>94.7%</td><td>55.3%</td></tr>
+  <tr><td>Boxes and a cylinder, nearly touching</td><td>90.0%</td><td>84.7%</td></tr>
+  <tr><td>With L shapes, nearly touching</td><td>84.7%</td><td>52.0%</td></tr>
+</table>
+<p>Closed loop, the full robot picking 120 objects per row:</p>
+<table>
+  <tr><th>Scenes</th><th>Learned: placed</th><th>PCA: placed</th></tr>
+  <tr><td>Spaced, with or without L shapes</td><td>240 of 240</td><td>240 of 240</td></tr>
+  <tr><td>Boxes and a cylinder, 4 mm gaps</td><td>118 of 120</td><td>117 of 120</td></tr>
+  <tr><td>With L shapes, 4 mm gaps</td><td>120 of 120</td><td>115 of 120</td></tr>
+</table>
+<p class="caption">The offline gap is large, the physical gap is small: the simulated gripper often holds a grasp that the strict geometric check calls wrong. The learned model only pays off physically when parts are packed tight, and at 120 objects per row that difference is suggestive, not conclusive.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>Trained and tested in simulation. A real camera would need noise modelling or some real labelled images.</li>
+  <li>Top down grasps on a flat table, not a cluttered bin.</li>
+</ul>
+</div>
+</body>
+</html>

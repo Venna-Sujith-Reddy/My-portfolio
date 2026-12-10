@@ -8,7 +8,7 @@ Personal portfolio of an ML engineer, software engineer and data scientist, with
 
 - **Results:** the headline numbers from my research and public repositories, such as 45% fewer expensive simulation runs from my active learning loop.
 - **Experience:** research at George Mason University, the Mason Capital software internship, and two years at Looma AI.
-- **Projects:** a 3D bin packing optimizer with a live demo at `/projects/bin-packing/`, active learning for molecular screening, a crash-safe C++17 job queue, a ranking and retrieval system, an ML inference service, an A/B test analysis, GNN vulnerability detection, a Raft key-value store and SciLens. Each card links to its repository.
+- **Projects:** a 3D bin packing optimizer with a live demo at `/projects/bin-packing/`, a robot pick and place simulation with a video at `/projects/robot-pick-and-place/`, a grasp detection CNN with results at `/projects/grasp-detection/`, active learning for molecular screening, a crash-safe C++17 job queue, a ranking and retrieval system, an ML inference service, an A/B test analysis, GNN vulnerability detection, a Raft key-value store and SciLens. Each card links to its repository.
 - **Skills, education and publications:** taken from my current resumes.
 
 ## How Ask my AI works

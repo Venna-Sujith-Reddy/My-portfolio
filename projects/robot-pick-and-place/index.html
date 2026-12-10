@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot pick and place simulation | Sujith Reddy Venna</title>
+<meta name="description" content="A simulated robot arm that finds objects with a depth camera, plans around a wall and places them in a tray. 180 of 180 objects placed with zero collisions.">
+<style>
+  :root { --bg:#0b0f17; --panel:#121826; --line:#243047; --text:#e6ebf5; --dim:#9aa7bd; --accent:#5eead4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  h2 { font-size:18px; margin:28px 0 10px; }
+  .lead { color:var(--dim); margin:0 0 18px; }
+  .media { width:100%; border-radius:10px; border:1px solid var(--line); background:#0a0e15; display:block; }
+  .caption { color:var(--dim); font-size:13px; margin:6px 0 0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:18px 0; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--dim); font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  th { color:var(--dim); font-weight:500; }
+  li { margin:4px 0; }
+  a { color:var(--accent); }
+  .back { display:inline-block; margin-bottom:14px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../">Back to portfolio</a>
+<h1>Robot pick and place simulation</h1>
+<p class="lead">A 5 joint arm in MuJoCo looks at the table with an overhead depth camera, works out where each object is and how to grip it, plans a path over a wall and puts every object in a tray. Everything after the physics engine is my own code: perception, inverse kinematics, motion planning, trajectories and the controller.</p>
+
+<video class="media" src="demo.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata"></video>
+<p class="caption">One full run at 2x speed, recorded from the simulation. The arm clears three objects without touching the wall or the tray.</p>
+
+<div class="stats">
+  <div class="stat"><b>180 of 180</b><span>objects placed in the tray across 60 random scenes</span></div>
+  <div class="stat"><b>0</b><span>picks that touched the wall or the tray</span></div>
+  <div class="stat"><b>0.47 mm</b><span>median error in where the camera locates an object</span></div>
+  <div class="stat"><b>0.08 s</b><span>median motion planning time per pick</span></div>
+</div>
+
+<h2>How it works</h2>
+<ul>
+  <li><b>Perception:</b> the depth image is turned into 3D points, the table is removed, and each connected blob becomes one object. PCA on its top surface gives the grasp centre, the closing angle and the width.</li>
+  <li><b>Inverse kinematics:</b> damped least squares from an analytic first guess, so the hand reaches the grasp pose straight down.</li>
+  <li><b>Motion planning:</b> RRT-Connect in joint space with path shortcutting. The collision checker keeps 2.5 cm from the wall and the tray, and treats a held object as part of the arm.</li>
+  <li><b>Control:</b> minimum jerk timing along the path and gravity compensation, as on a real arm controller, so the joints do not sag under their own weight.</li>
+  <li><b>Release:</b> the gripper opens only 8 mm past where the fingers stopped, so it never hits the tray rim or a neighbour.</li>
+</ul>
+
+<h2>Measured results</h2>
+<table>
+  <tr><th>What was measured</th><th>Result</th></tr>
+  <tr><td>Objects grasped</td><td>180 of 180</td></tr>
+  <tr><td>Objects placed in the tray</td><td>180 of 180</td></tr>
+  <tr><td>A straight move from pick to tray would have collided</td><td>180 of 180 transfers, so the planner is needed</td></tr>
+  <tr><td>Planning time per pick</td><td>median 0.08 s, max 0.20 s</td></tr>
+  <tr><td>Objects detected (300 scenes)</td><td>900 of 900</td></tr>
+  <tr><td>Box angle error</td><td>median 0.60 degrees, 95th percentile 9.44 degrees</td></tr>
+</table>
+<p class="caption">60 scenes, each with two boxes and a cylinder at random positions. Measured on a 4 thread CPU.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>Simulation only, with a clean depth camera. A real sensor has missing pixels and edge noise.</li>
+  <li>Objects are well apart. For touching parts the PCA grasp detector struggles, which is what my <a href="../grasp-detection/">grasp detection CNN</a> project addresses.</li>
+  <li>No ROS 2: the control loop runs directly against MuJoCo.</li>
+</ul>
+</div>
+</body>
+</html>
