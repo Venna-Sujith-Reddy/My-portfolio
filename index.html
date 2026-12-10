@@ -373,7 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <li>Built an uncertainty and diversity based active learning loop in Python that reached baseline target recall with 45% fewer expensive labeling runs (1,090 vs 1,990), measured across 48 paired experiments on a 3,000-sample pool.</li>
             <li>Built the Python and PyTorch data pipeline that turned 2,409,270 raw records into 8,657 validated training candidates (a 99.6% cut), with a validation check at every stage.</li>
             <li>Traced corrupted training labels to an output-parsing bug, removed the affected records, and reran all 48 experiments as SLURM jobs on the Linux cluster so every reported number is reproducible.</li>
-            <li>Automated the cluster job workflow with Claude Code and GitHub Copilot, writing the spec and tests first. Wrote the first-author ChemRxiv preprint.</li>
+            <li>Automated the cluster job workflow, writing the spec and tests first. Wrote the first-author ChemRxiv preprint.</li>
           </ul>
         </div>
       </article>
@@ -543,8 +543,7 @@ const S = [
  ['Machine learning',['PyTorch','PyTorch Geometric','scikit-learn','pandas','NumPy','Learning to rank','Active learning','Drift monitoring','LangGraph','Claude API']],
  ['Statistics',['A/B testing','Power analysis','Hypothesis testing','Bayesian analysis','Paired statistical tests','SciPy','statsmodels']],
  ['Systems',['Data structures and algorithms','Concurrency','Distributed systems','REST APIs','FastAPI','React','Node.js']],
- ['Infrastructure',['AWS EC2','Docker','Terraform','Prometheus','Linux','SLURM','Git','Playwright']],
- ['AI-assisted development',['Claude Code','GitHub Copilot']]
+ ['Infrastructure',['AWS EC2','Docker','Terraform','Prometheus','Linux','SLURM','Git','Playwright']]
 ];
 /* ticker: the same skills, streaming past like a data feed */
 const TT = S.flatMap(g => g[1]); $('#tt').innerHTML = [...TT, ...TT].map(x=>`<span>${esc(x)}</span>`).join('');
@@ -569,9 +568,6 @@ const KB = [
  {id:'debug', k:'bug bugs debug debugging label labels corrupt corrupted parsing parser root cause reproducible reproducibility slurm rerun problem solving challenge hardest difficult mistake failure',
   a:`<p>A good example: Sujith traced corrupted training labels to an output-parsing bug, removed the affected records, and reran all 48 experiments as SLURM jobs on the Linux cluster so every reported number is reproducible.</p><p>At Looma AI, Sujith also debugged integration defects between application inputs and model outputs that were degrading ML features clients relied on.</p>`,
   s:R.ml+', Experience', f:['testing','research']},
- {id:'aitools', k:'claude code copilot github ai tool tools coding assistant assisted spec automate automation workflow productivity vibe',
-  a:`<p>Sujith automated the research cluster job workflow with <b>Claude Code and GitHub Copilot</b>, writing the spec and tests first and having the tools implement against them.</p>`,
-  s:R.ml+', Experience', f:['genai','testing']},
  {id:'mason', k:'mason capital sde software development engineer intern internship analytics application app spending expenditure anomalies react typescript campus campuses 2025 2026 planning office',
   a:`<p>From Aug 2025 to May 2026 Sujith was a Software Development Engineer Intern at Mason Capital, George Mason's capital planning office, which tracks building and spending decisions across four campuses.</p><ul><li>Led development of a four-campus spending analytics application: React and TypeScript front end, Python and Java services over SQL, flagging departmental expenditure anomalies.</li><li>Deployed and ran the services on AWS EC2 and owned the change-review workflow, with validation checks and peer code review.</li><li>Worked in short iterations with non-technical departments, turning their reporting needs into features.</li></ul>`,
   s:R.swe+', Experience', f:['looma','team']},
@@ -613,9 +609,9 @@ const KB = [
   s:R.ml+', Projects', f:['projects','genai']},
  {id:'scilens', k:'scilens multi agent agents agentic langgraph research assistant citation citations pgvector claude api brief',
   a:`<p><b>SciLens</b> (2025) is a multi-agent research assistant that turns a question into a citation-backed brief. Each agent answer is grounded in sources retrieved from a pgvector store, so every claim points to a real document. Built with Python, LangGraph, the Claude API, pgvector and FastAPI.</p>`,
-  s:R.ml+', Projects', f:['genai','aitools']},
+  s:R.ml+', Projects', f:['genai','projects']},
  {id:'genai', k:'ai llm llms genai generative gen large language model models prompt agent agents agentic rag transformer transformers openai gpt',
-  a:`<p>Sujith's LLM work on the resume:</p><ul><li><b>SciLens</b>: multi-agent assistant with LangGraph, the Claude API and pgvector retrieval, citing every claim.</li><li><b>Ranking and Retrieval</b>: measured a Qwen2.5 1.5B LLM reranker and found no significant gain at 37x the cross-encoder latency.</li><li>Uses Claude Code and GitHub Copilot with a spec and tests written first.</li></ul>`,
+  a:`<p>Sujith's LLM work on the resume:</p><ul><li><b>SciLens</b>: multi-agent assistant with LangGraph, the Claude API and pgvector retrieval, citing every claim.</li><li><b>Ranking and Retrieval</b>: measured a Qwen2.5 1.5B LLM reranker and found no significant gain at 37x the cross-encoder latency.</li></ul>`,
   s:R.ml, f:['scilens','ranking']},
  {id:'pubs', k:'publication publications paper papers preprint chemrxiv journal published publish author macaw yolo sort face recognition computer vision detection tracking',
   a:`<ul><li>First author, "Gap-weighted diversity space for pool-based molecular screening and why the metric decides whether active learning helps," ChemRxiv preprint, 2026. <a href="https://doi.org/10.26434/chemrxiv.15012588/v1" target="_blank" rel="noopener">Read it</a></li><li>"Selective Scanning for Person of Interest Recognition" (YOLO detection, SORT tracking, face recognition), Macaw International Journal MIJARCSE, Dec 2023.</li></ul>`,
@@ -687,7 +683,7 @@ function answer(qRaw){
   const f = [...e.f]; if (sc[1][0] > sc[0][0]*0.7 && !f.includes(KB[sc[1][1]].id)) f.unshift(KB[sc[1][1]].id);
   return {a:e.a, s:e.s, f:f.slice(0,3)};
 }
-const LABEL = {intro:'30-second summary',roles:'Which roles?',research:'Current role',active:'Biggest result',pipeline:'Data pipeline',debug:'A hard bug',aitools:'AI coding tools',mason:'Mason Capital internship',looma:'Looma AI',xp:'Work history',projects:'What has Sujith built?',binpack:'3D bin packing',pickplace:'Robot pick and place',grasp:'Grasp detection',queue:'The C++ job queue',kv:'Raft key-value store',infer:'Inference service',ranking:'Ranking system',abtest:'A/B test analysis',gnn:'GNN project',scilens:'SciLens',genai:'LLM experience',pubs:'Publications',education:'Education',skills:'Tech stack',languages:'Languages',cloud:'Cloud and DevOps',ds:'Data science work',dsa:'LeetCode',team:'Teamwork',testing:'Testing',fit:'Why hire Sujith?',contact:'How to reach Sujith',bot:'How do you work?'};
+const LABEL = {intro:'30-second summary',roles:'Which roles?',research:'Current role',active:'Biggest result',pipeline:'Data pipeline',debug:'A hard bug',mason:'Mason Capital internship',looma:'Looma AI',xp:'Work history',projects:'What has Sujith built?',binpack:'3D bin packing',pickplace:'Robot pick and place',grasp:'Grasp detection',queue:'The C++ job queue',kv:'Raft key-value store',infer:'Inference service',ranking:'Ranking system',abtest:'A/B test analysis',gnn:'GNN project',scilens:'SciLens',genai:'LLM experience',pubs:'Publications',education:'Education',skills:'Tech stack',languages:'Languages',cloud:'Cloud and DevOps',ds:'Data science work',dsa:'LeetCode',team:'Teamwork',testing:'Testing',fit:'Why hire Sujith?',contact:'How to reach Sujith',bot:'How do you work?'};
 const QFOR = {intro:'Give me the 30-second summary',projects:'What has Sujith built?',fit:'Why hire Sujith?'};
 const MISS = {a:`<p>I don't have that in the facts I answer from, and I'd rather not guess. Try asking about Sujith's projects, experience, skills or education, or email <a href="mailto:vennasujithreddy4@gmail.com">vennasujithreddy4@gmail.com</a>.</p>`, s:'Not in the resume', f:['intro','projects','skills']};
 
