@@ -2,7 +2,7 @@
 
 Live site: https://venna-sujith-reddy.github.io/My-portfolio/
 
-Personal portfolio for Machine Learning Engineer, Software Engineer and Data Scientist roles. It covers my experience, projects, skills, education and publications, and it has a built-in assistant, **Ask my AI**, that answers questions about my work.
+Personal portfolio of an ML engineer, software engineer and data scientist, with an in-browser Ask my AI assistant. Live on GitHub Pages.
 
 ## What's on the site
 
