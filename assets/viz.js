@@ -34,14 +34,14 @@ function iso(x, y, z, w, dp, h, fill, i) {
   const top = [P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + dp, z + h), P(x, y + dp, z + h)];
   const left = [P(x, y + dp, z), P(x + w, y + dp, z), P(x + w, y + dp, z + h), P(x, y + dp, z + h)];
   const right = [P(x + w, y, z), P(x + w, y + dp, z), P(x + w, y + dp, z + h), P(x + w, y, z + h)];
-  const poly = (pts, o) => `<path d="M${pts.join(' L')} Z" fill="${fill}" fill-opacity="${o}" stroke="#2b2623" stroke-opacity=".55" stroke-width=".8"/>`;
+  const poly = (pts, o) => `<path d="M${pts.join(' L')} Z" class="isob" fill="${fill}" fill-opacity="${o}" stroke-opacity=".6" stroke-width=".8"/>`;
   return `<g class="drop" ${d(i)}>${poly(left, .78)}${poly(right, .62)}${poly(top, 1)}</g>`;
 }
 
 const VIZ = {
   'bin packing': () => {
-    const B = [[0, 0, 0, 2, 1.5, 1.1, '#e9b7c3'], [2, 0, 0, 2, 1.5, 0.8, '#c9d2df'], [0, 1.5, 0, 1.6, 1.5, 1.4, '#d8c9a8'],
-      [1.6, 1.5, 0, 2.4, 1.5, 0.9, '#b9c8bb'], [2, 0, 0.8, 2, 1.5, 0.9, '#f2d3da'], [0, 0, 1.1, 2, 1.5, 0.8, '#aebbd0']];
+    const B = [[0, 0, 0, 2, 1.5, 1.1, '#E5533C'], [2, 0, 0, 2, 1.5, 0.8, '#5D72B0'], [0, 1.5, 0, 1.6, 1.5, 1.4, '#C9A44C'],
+      [1.6, 1.5, 0, 2.4, 1.5, 0.9, '#8A93A6'], [2, 0, 0.8, 2, 1.5, 0.9, '#3E4E7C'], [0, 0, 1.1, 2, 1.5, 0.8, '#B98A5C']];
     const order = B.map((b, k) => [b[0] + b[1] + b[2], k]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
     const carton = (() => {
       const s = 26, cx = 150, cy = 120, c = Math.cos(Math.PI / 6), sn = Math.sin(Math.PI / 6);

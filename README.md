@@ -23,29 +23,30 @@ The assistant runs entirely in the visitor's browser. There's no server, no API 
 
 ## Design
 
-The site reads like a small book instead of one long scroll. Each section is its own page, and you turn them with the arrow keys, the buttons at the bottom, a swipe on a phone or a flick of the mouse wheel.
+The site reads like a small book instead of one long scroll. Each section is its own page, and the whole thing can be driven from the keyboard.
 
-The look borrows from traditional Japanese art, kept quiet so the work stays in front:
-
-- Washi paper colours, sumi ink text, a red hanko seal for my initials and a vermilion accent. Headings are set in Shippori Mincho and body text in Zen Kaku Gothic New.
-- An ink landscape behind the pages (Mount Fuji, mist, a pagoda, pines and cherry trees, with a seigaiha wave band) that pans slowly as you turn the pages. It's an SVG I generated, so there's no outside artwork.
-- A few cherry blossom petals fall across the screen, and each page carries a vertical kanji label (序, 成果, 経歴, 作品, 技術, 学歴, 連絡).
-- Every project has its own chart or diagram drawn from that project's results, such as the runs saved by active learning, the nDCG gain of the ranker or the robot's path over the wall. Diagrams that show structure rather than measurements are labelled as schematics.
-- The Ask my AI panel is styled like a hanging scroll with a 問 seal.
-- Without JavaScript the pages show as one plain document, and visitors who turn on reduced motion get a still version with no animation.
+- **Opening:** on the first visit an ink circle (ensō) is brushed in, the name settles, a red seal stamps and the screen parts like a pair of shoji doors. Any key or click skips it, and it only plays once per visit.
+- **Page turns:** the next page is revealed from the edge with a thin vermilion line sweeping across, the old one falls back, and each page's blocks rise in one after another. Section headings settle out of a quick scramble of half width katakana.
+- **Navigation:** arrow keys, Page Up and Page Down, the numbers 1 to 7, the pager at the bottom, a swipe on a phone or a flick of the mouse wheel.
+- **Command menu:** Ctrl+K (⌘K on a Mac) or `/` opens a fuzzy search over every page, every project and a few actions: switch theme, copy my email, ask the assistant, open GitHub or LinkedIn.
+- **Theme:** dark sumi and indigo by default, with a light washi theme on the toggle or the T key. The choice is remembered, and where the browser supports view transitions the new theme grows out of the toggle as a circle.
+- **Art:** a night landscape behind the pages with Mount Fuji, layered ridges, a torii gate, pines, a breaking wave and seigaiha sea lines. It pans as the pages turn and leans slightly with the mouse. It's an SVG I generated in Python and it takes its colours from the theme, so there's no outside artwork.
+- **Projects:** every project has a chart or diagram drawn from its own results that animates when it comes into view, such as the runs saved by active learning, the nDCG gain of the ranker or the robot's path over the wall. Diagrams that show structure rather than measurements are labelled as schematics.
+- **Details:** gold crop marks on each page, a pointer spotlight on cards, a vertical kanji label per page (序, 成果, 経歴, 作品, 技術, 学歴, 連絡) and an Ask my AI panel with a 問 seal.
+- **Access:** without JavaScript the pages show as one plain document, and visitors who turn on reduced motion get a still version with no opening, no scramble and no parallax.
 
 ## Tech
 
 Plain HTML, CSS and JavaScript with no framework and no build step, hosted on GitHub Pages from the `master` branch.
 
-- `index.html`: the page markup.
-- `assets/style.css`: layout, the page turning and the theme.
+- `index.html`: the page markup, the command menu and the opening.
+- `assets/style.css`: both themes, layout, page turns and every chart style.
 - `assets/data.js`: projects, skills and the assistant's knowledge base.
 - `assets/viz.js`: the project charts, drawn as inline SVG.
-- `assets/app.js`: page turning, the project and experience lists, the petals and the assistant.
-- `assets/scene.svg`: the landscape.
+- `assets/app.js`: the opening, page turns, keyboard shortcuts, the command menu, theme switching, the project and experience lists and the assistant.
+- `assets/scene.svg`: the landscape, loaded inline so CSS can recolour it.
 
-Fonts are Shippori Mincho, Zen Kaku Gothic New and JetBrains Mono from Google Fonts.
+Fonts are Shippori Mincho B1, Zen Kaku Gothic New, JetBrains Mono and Yuji Syuku (only the handful of kanji the site uses) from Google Fonts.
 
 ## Contact
 
