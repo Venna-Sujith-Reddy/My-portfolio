@@ -4,33 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D bin packing demo | Sujith Reddy Venna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-  :root { --bg:#0b0f17; --panel:#121826; --line:#243047; --text:#e6ebf5; --dim:#9aa7bd; --accent:#5eead4; }
+  :root { --bg:#F5EFE3; --panel:#FBF8F1; --line:rgba(38,34,31,.14); --text:#26221F; --dim:#5E5650; --accent:#B03A2E; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 'Zen Kaku Gothic New', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   header { padding:20px 24px 8px; }
-  h1 { margin:0 0 4px; font-size:22px; }
+  h1 { margin:0 0 4px; font-size:24px; font-family:'Shippori Mincho', Georgia, serif; }
   header p { margin:0; color:var(--dim); max-width:780px; }
   main { display:grid; grid-template-columns: 300px 1fr; gap:16px; padding:16px 24px 24px; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } #view { height:60vh; } }
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
   label { display:block; margin:12px 0 4px; color:var(--dim); font-size:13px; }
   select, input[type=range] { width:100%; }
-  select { background:#0e1420; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px; }
+  select { background:#FBF8F1; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px; }
   .row { display:flex; gap:8px; margin-top:14px; }
   button { flex:1; padding:9px 10px; border-radius:7px; border:1px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; font-weight:600; }
-  button.primary { background:var(--accent); color:#06231f; }
+  button.primary { background:var(--accent); color:#FBF8F1; }
   .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
-  .stat { background:#0e1420; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .stat { background:#FBF8F1; border:1px solid var(--line); border-radius:8px; padding:8px; }
   .stat b { display:block; font-size:20px; }
   .stat span { color:var(--dim); font-size:12px; }
-  #view { height:70vh; min-height:420px; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#0a0e15; }
+  #view { height:70vh; min-height:420px; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#EFE7D8; }
   .note { color:var(--dim); font-size:13px; margin-top:12px; }
   section.bench { padding:0 24px 32px; max-width:1100px; }
   table { border-collapse:collapse; width:100%; font-size:14px; }
   th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
   th { color:var(--dim); font-weight:500; }
   a { color:var(--accent); }
+  .back { display:inline-block; margin-bottom:10px; font-size:14px; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -41,6 +45,7 @@
 </head>
 <body>
 <header>
+  <a class="back" href="../../#projects">Back to portfolio</a>
   <h1>3D bin packing optimizer</h1>
   <p>Packs an order into as few cartons as possible. The packing runs in your browser with the same extreme point heuristic as the Python package (a test checks both give identical placements). Drag to rotate, scroll to zoom.</p>
 </header>
@@ -106,6 +111,7 @@ function makeOrder(kind, n, s) {
 const view = document.getElementById("view");
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setClearColor(0xEFE7D8);
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 1, 10000);
@@ -123,15 +129,15 @@ function draw(sol, box) {
   const offset = (b) => [(b % perRow) * (box.L + gap), 0, Math.floor(b / perRow) * (box.W + gap)];
   for (let b = 0; b < sol.n_bins; b++) {
     const [ox, , oz] = offset(b);
-    const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(box.L, box.H, box.W)), new THREE.LineBasicMaterial({ color: 0x5eead4 }));
+    const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(box.L, box.H, box.W)), new THREE.LineBasicMaterial({ color: 0xB03A2E }));
     frame.position.set(ox + box.L / 2, box.H / 2, oz + box.W / 2); group.add(frame);
   }
   for (const p of sol.placements) {
     const [ox, , oz] = offset(p.bin);
-    const color = new THREE.Color().setHSL((p.item_id * 0.618) % 1, 0.55, 0.55);
+    const color = new THREE.Color().setHSL((p.item_id * 0.618) % 1, 0.42, 0.7);
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(p.dx, p.dz, p.dy), new THREE.MeshLambertMaterial({ color }));
     mesh.position.set(ox + p.x + p.dx / 2, p.z + p.dz / 2, oz + p.y + p.dy / 2);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: 0x0b0f17 }));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: 0x4A433D }));
     mesh.add(edges); group.add(mesh);
   }
   const rows = Math.ceil(sol.n_bins / perRow);

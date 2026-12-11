@@ -23,16 +23,29 @@ The assistant runs entirely in the visitor's browser. There's no server, no API 
 
 ## Design
 
-A dark, futuristic look that reflects my interest in AI, robotics and machines:
+The site reads like a small book instead of one long scroll. Each section is its own page, and you turn them with the arrow keys, the buttons at the bottom, a swipe on a phone or a flick of the mouse wheel.
 
-- A neural network drawn on a canvas drifts behind the page, with signals travelling along its links.
-- The assistant has a robot head icon, and headings decode out of random characters as they scroll into view.
-- A skills ticker, an experience timeline that lights up on scroll, and project cards that tilt toward the pointer.
-- Visitors who turn on reduced motion get a still version with no animation.
+The look borrows from traditional Japanese art, kept quiet so the work stays in front:
+
+- Washi paper colours, sumi ink text, a red hanko seal for my initials and a vermilion accent. Headings are set in Shippori Mincho and body text in Zen Kaku Gothic New.
+- An ink landscape behind the pages (Mount Fuji, mist, a pagoda, pines and cherry trees, with a seigaiha wave band) that pans slowly as you turn the pages. It's an SVG I generated, so there's no outside artwork.
+- A few cherry blossom petals fall across the screen, and each page carries a vertical kanji label (序, 成果, 経歴, 作品, 技術, 学歴, 連絡).
+- Every project has its own chart or diagram drawn from that project's results, such as the runs saved by active learning, the nDCG gain of the ranker or the robot's path over the wall. Diagrams that show structure rather than measurements are labelled as schematics.
+- The Ask my AI panel is styled like a hanging scroll with a 問 seal.
+- Without JavaScript the pages show as one plain document, and visitors who turn on reduced motion get a still version with no animation.
 
 ## Tech
 
-One static `index.html` with plain HTML, CSS and JavaScript, no framework and no build step. Fonts are Chakra Petch, Space Grotesk and JetBrains Mono from Google Fonts. It's hosted on GitHub Pages from the `master` branch.
+Plain HTML, CSS and JavaScript with no framework and no build step, hosted on GitHub Pages from the `master` branch.
+
+- `index.html`: the page markup.
+- `assets/style.css`: layout, the page turning and the theme.
+- `assets/data.js`: projects, skills and the assistant's knowledge base.
+- `assets/viz.js`: the project charts, drawn as inline SVG.
+- `assets/app.js`: page turning, the project and experience lists, the petals and the assistant.
+- `assets/scene.svg`: the landscape.
+
+Fonts are Shippori Mincho, Zen Kaku Gothic New and JetBrains Mono from Google Fonts.
 
 ## Contact
 

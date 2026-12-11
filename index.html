@@ -4,861 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sujith Reddy Venna | ML Engineer, Software Engineer, Data Scientist</title>
-<meta name="claude:search" content="Personal portfolio site for an ML engineer, software engineer and data scientist. Visitors read about experience, projects, skills and publications, and can type questions into a built-in assistant that answers only from resume facts. Dark futuristic control-room styling with a live neural network animation in the background, HUD panels and a robot assistant console.">
-<meta name="description" content="Sujith Reddy Venna: ML engineer, software engineer and data scientist. M.S. Computer Science (Machine Learning), George Mason University. Ask the built-in assistant about experience and projects.">
+<meta name="description" content="Sujith Reddy Venna: ML engineer, software engineer and data scientist. M.S. Computer Science (Machine Learning), George Mason University. Experience, projects with results, and an assistant that answers from resume facts.">
 <meta property="og:title" content="Sujith Reddy Venna | ML Engineer, Software Engineer, Data Scientist">
 <meta property="og:description" content="Experience, projects and publications, plus an assistant that answers questions from resume facts.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cpath d='M32 8l20 12v24L32 56 12 44V20z' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='18' font-weight='700' fill='%23e8eef8' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5efe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23b03a2e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23fbf8f1' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE: an engineer who builds machines that learn; precise, quietly confident.
-   IDEA: the page is a live control room for an ML system: HUD labels, signal traces, a neural net running in the background.
-   PICTURE: a drifting neural network fills the screen and fires signals along its links; the assistant sits in a glass console.
-   COLOUR and TYPE: near-black navy, cyan and electric blue lead, violet accent; Chakra Petch titles, Space Grotesk text, JetBrains Mono labels.
-   LAYOUT: hero with name left and assistant right, a tech ticker, then results, experience timeline, projects, skills, education, contact terminal. */
-:root{
-  --bg:#05070d;--bg2:#0a0f1a;--panel:rgba(11,17,29,.74);--panel2:rgba(16,24,40,.8);
-  --line:rgba(125,170,235,.16);--line2:rgba(125,170,235,.3);
-  --ink:#e8eef8;--muted:#97a6bd;--dim:#7f8ea7;
-  --cy:#22d3ee;--bl:#60a5fa;--vi:#a78bfa;--ok:#34d399;--on:#04121c;
-  --grad:linear-gradient(100deg,#22d3ee,#60a5fa 55%,#a78bfa);
-  --glow:0 0 0 1px rgba(34,211,238,.25),0 10px 40px rgba(34,211,238,.12);
-  color-scheme:dark;
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
-body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(96,165,250,.13),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(167,139,250,.10),transparent 60%),var(--bg);color:var(--ink);font:16px/1.65 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--cy);text-decoration:none}a:hover{text-decoration:underline}
-h1,h2,h3{font-family:"Chakra Petch","Space Grotesk",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.005em}
-h2{font-size:clamp(30px,4vw,46px)}h3{font-size:20px;line-height:1.25}
-p{margin:0}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px);position:relative}
-main,.hero,nav,footer{position:relative;z-index:2}
-.band{padding:clamp(64px,9vw,116px) 0;position:relative}
-.band::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--line2) 20%,var(--line2) 80%,transparent)}
-.band::after{content:"";position:absolute;top:0;left:0;height:1px;width:28%;background:linear-gradient(90deg,transparent,var(--cy),transparent);animation:sweep 6s linear infinite;opacity:.8}
-@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(360%)}}
-.eyebrow{display:flex;align-items:center;gap:10px;font:500 13px/1 "JetBrains Mono",monospace;color:var(--cy);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.eyebrow span{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border:1px solid rgba(34,211,238,.45);border-radius:4px;color:var(--cy)}
-.eyebrow::after{content:"";flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,rgba(34,211,238,.6),transparent)}
-.lede{color:var(--muted);max-width:62ch;margin-top:14px;font-size:17px}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px "Space Grotesk",sans-serif;border:1px solid var(--line2);color:var(--ink);background:rgba(14,22,38,.6);cursor:pointer;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
-.btn:hover{text-decoration:none;border-color:var(--cy);box-shadow:var(--glow);transform:translateY(-1px)}
-.btn.pri{background:var(--grad);border-color:transparent;color:var(--on)}
-.btn.pri:hover{color:var(--on);box-shadow:0 0 0 1px rgba(34,211,238,.5),0 12px 36px rgba(96,165,250,.35)}
-.btn.pri::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
-:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:6px}
-
-/* background layers */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(125,170,235,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,170,235,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
-.cursor{position:fixed;z-index:1;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(34,211,238,.09),transparent 62%);opacity:0;transition:opacity .4s}
-@media (hover:hover) and (pointer:fine){.cursor.on{opacity:1}}
-.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(34,211,238,.7)}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:40;background:rgba(5,7,13,.6);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
-.nav.solid{border-bottom-color:var(--line);background:rgba(5,7,13,.82)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font:600 18px "Chakra Petch",sans-serif;color:var(--ink);letter-spacing:.02em}
-.brand:hover{text-decoration:none}
-.brand svg{width:30px;height:30px;flex:none}
-.brand svg .spin{transform-origin:16px 16px;animation:rot 9s linear infinite}
-.links{display:flex;gap:2px;flex-wrap:wrap}
-.links a{color:var(--muted);font-size:14px;font-weight:500;padding:8px 11px;border-radius:8px;transition:color .2s,background .2s}
-.links a:hover{color:var(--ink);background:rgba(125,170,235,.08);text-decoration:none}
-.links a.nask{color:var(--on);background:var(--grad);font-weight:600;margin-left:6px}
-.links a.nask:hover{color:var(--on);background:var(--grad);box-shadow:0 0 22px rgba(34,211,238,.35)}
-.menu{display:none;background:rgba(14,22,38,.6);border:1px solid var(--line2);border-radius:8px;width:44px;height:44px;color:var(--ink);cursor:pointer;font-size:18px}
-@media(max-width:880px){.menu{display:block}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:rgba(7,10,18,.97);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px}.nav.open .links{display:flex}.links a{padding:12px 8px;font-size:16px}.links a.nask{margin:8px 0 0;text-align:center}}
-
-/* hero */
-.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px);overflow:hidden}
-.floor{position:absolute;left:-40%;right:-40%;bottom:-2px;height:48%;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(34,211,238,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.22) 1px,transparent 1px);background-size:60px 60px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;mask-image:linear-gradient(to top,#000 0%,transparent 80%);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 80%);animation:floor 2.6s linear infinite;opacity:.55}
-@keyframes floor{to{background-position:0 60px}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;z-index:1}
-.who{display:flex;align-items:center;gap:18px;margin-bottom:22px}
-.ava{position:relative;width:88px;height:88px;flex:none;display:grid;place-items:center}
-.ava img{width:70px;height:70px;border-radius:50%;object-fit:cover;object-position:center 18%;position:relative;z-index:1}
-.ava .r1,.ava .r2{position:absolute;inset:0;border-radius:50%}
-.ava .r1{border:1px dashed rgba(34,211,238,.7);animation:rot 14s linear infinite}
-.ava .r2{inset:5px;border:2px solid transparent;border-top-color:var(--cy);border-bottom-color:var(--vi);animation:rot 3.2s linear infinite reverse}
-.ava .scan{position:absolute;left:9px;right:9px;top:9px;bottom:9px;border-radius:50%;overflow:hidden;z-index:2;pointer-events:none}
-.ava .scan::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,rgba(34,211,238,.45),transparent);animation:scan 2.8s ease-in-out infinite}
-@keyframes scan{0%{top:-30%}60%,100%{top:110%}}
-@keyframes rot{to{transform:rotate(360deg)}}
-.who span{display:block;font-size:14px;color:var(--muted)}
-.who b{display:flex;align-items:center;font-weight:600;font-size:14px;font-family:"JetBrains Mono",monospace;color:var(--ok);letter-spacing:.02em}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;animation:ping 2.2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.kick{font:500 13px/1 "JetBrains Mono",monospace;color:var(--cy);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.kick i{font-style:normal;color:var(--dim)}
-.hero h1{font-size:clamp(44px,6.6vw,78px);line-height:.98;letter-spacing:-.005em;text-transform:uppercase}
-.hero h1 .ln2{display:block}
-.roles{margin-top:18px;font-size:clamp(17px,2vw,21px);font-weight:500;min-height:1.6em;font-family:"JetBrains Mono",monospace;color:var(--muted)}
-.roles .pre{color:var(--cy)}
-.roles .rot{color:var(--ink);border-right:2px solid var(--cy);padding-right:4px;animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{border-color:transparent}}
-.hero .lede{font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.mini{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font:500 13.5px "JetBrains Mono",monospace}
-.mini a{color:var(--muted)}.mini a::before{content:"↗ ";color:var(--cy)}.mini a:hover{color:var(--ink);text-decoration:none}
-
-/* HUD panel corners */
-.hud{position:relative}
-.hud>.cn{position:absolute;inset:-1px;pointer-events:none;z-index:3}
-.hud>.cn::before,.hud>.cn::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cy);opacity:.85}
-.hud>.cn::before{left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:8px}
-.hud>.cn::after{right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
-
-/* assistant */
-.chat{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.06),0 0 60px rgba(34,211,238,.08);display:flex;flex-direction:column;height:min(580px,80vh);overflow:hidden;position:relative}
-.chat::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(140deg,rgba(34,211,238,.7),transparent 35%,transparent 65%,rgba(167,139,250,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.chat header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(34,211,238,.06),transparent)}
-.av{width:40px;height:40px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 0 18px rgba(34,211,238,.35)}
-.av svg{width:26px;height:26px}
-.eye{animation:blink 4.5s infinite;transform-origin:center;transform-box:fill-box}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.chat header b{display:flex;align-items:center;gap:8px;font:600 16px "Chakra Petch",sans-serif;letter-spacing:.02em}
-.chat header b em{font:500 11px "JetBrains Mono",monospace;font-style:normal;color:var(--ok);display:inline-flex;align-items:center;gap:5px;letter-spacing:.06em;text-transform:uppercase}
-.chat header b em::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.chat header small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
-.chat header .x{margin-left:auto;display:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer;font-size:18px}
-.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.55;animation:pop .28s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-.msg.me{align-self:flex-end;background:var(--grad);color:var(--on);font-weight:500;border-bottom-right-radius:4px}
-.msg.bot{align-self:flex-start;background:rgba(18,27,45,.85);border:1px solid var(--line2);border-bottom-left-radius:4px;color:var(--ink)}
-.msg.bot a{color:var(--cy)}
-.msg.bot ul{margin:6px 0 0;padding-left:18px}.msg.bot li{margin:3px 0}.msg.bot li::marker{color:var(--cy)}
-.msg.bot p+p{margin-top:8px}
-.src{display:block;margin-top:8px;font:500 11.5px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--dim)}
-.src::before{content:"▸ ";color:var(--cy)}
-.typing{display:inline-flex;gap:5px;padding:4px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--cy);animation:bl 1s infinite;box-shadow:0 0 6px var(--cy)}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bl{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:none}}
-.chips{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none;flex:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line2);background:rgba(14,22,38,.7);color:var(--ink);border-radius:999px;padding:8px 13px;font:500 13.5px/1 "Space Grotesk",sans-serif;cursor:pointer;min-height:36px;transition:border-color .2s,color .2s,box-shadow .2s}
-.chip:hover{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px rgba(34,211,238,.25)}
-.ask{display:flex;gap:8px;padding:12px 16px 14px;border-top:1px solid var(--line)}
-.ask input{flex:1;height:46px;border-radius:10px;border:1px solid var(--line2);background:rgba(5,7,13,.7);color:var(--ink);padding:0 14px;font:16px "Space Grotesk",sans-serif}
-.ask input::placeholder{color:var(--dim)}
-.ask input:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
-.ask button{width:46px;height:46px;border-radius:10px;border:0;background:var(--grad);color:var(--on);cursor:pointer;display:grid;place-items:center;flex:none}
-.note{font:12px "JetBrains Mono",monospace;color:var(--dim);padding:0 16px 12px;margin-top:-6px}
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:0 18px 0 10px;height:54px;border-radius:999px;border:0;background:var(--grad);color:var(--on);font:600 15px "Space Grotesk",sans-serif;box-shadow:0 10px 34px rgba(34,211,238,.35);cursor:pointer;transform:translateY(90px);opacity:0;transition:transform .3s,opacity .3s}
-.fab.show{transform:none;opacity:1}
-.fab::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:1px solid rgba(34,211,238,.6);animation:halo 2.4s ease-out infinite;pointer-events:none}
-@keyframes halo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.18)}}
-.fab svg{width:30px;height:30px}
-.dock{position:fixed;right:20px;bottom:86px;z-index:70;width:min(400px,calc(100vw - 40px));display:none}
-.dock.open{display:block;animation:pop .25s ease-out}
-.dock .chat{height:min(580px,calc(100vh - 120px));background:rgba(9,14,24,.96)}
-.dock .chat header .x{display:grid;place-items:center}
-@media(max-width:600px){.dock{inset:0;width:auto;bottom:0}.dock .chat{height:100%;height:100dvh;border-radius:0;border:0}.dock .chat::before{display:none}.fab{right:14px;bottom:14px}}
-
-/* ticker */
-.ticker{position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(8,12,22,.7);overflow:hidden;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tt{display:flex;gap:34px;width:max-content;animation:tick 48s linear infinite;font:500 14px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
-.tt span::before{content:"◆";color:var(--cy);margin-right:34px;font-size:9px;vertical-align:2px}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* figures */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:38px}
-.fig{position:relative;padding:22px 20px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .3s,transform .3s}
-.fig:hover{border-color:rgba(34,211,238,.5);transform:translateY(-3px)}
-.fig::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
-.figs.in .fig::after{transform:scaleX(1)}
-.fig b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(34px,4.2vw,50px);font-weight:700;line-height:1;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(34,211,238,.25))}
-.fig span{display:block;margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.45}
-.fig .tag{position:absolute;top:12px;right:14px;margin:0;font:500 11px "JetBrains Mono",monospace;color:var(--dim)}
-@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.figs{grid-template-columns:1fr}}
-
-/* experience timeline */
-.xp{margin-top:38px;position:relative;padding-left:34px}
-.xp::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.beam{position:absolute;left:8px;top:6px;width:2px;height:0;background:linear-gradient(var(--cy),var(--vi));box-shadow:0 0 12px var(--cy);border-radius:2px}
-.job{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding:26px 24px;margin-bottom:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .3s}
-.job:hover{border-color:rgba(34,211,238,.4)}
-.job::before{content:"";position:absolute;left:-32px;top:32px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 0 4px rgba(34,211,238,.12),0 0 14px var(--cy)}
-.when{font:500 13.5px "JetBrains Mono",monospace;color:var(--cy);white-space:nowrap}
-.job h3 span{display:block;font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:500;color:var(--muted);margin-top:6px}
-.job .ctx{margin-top:10px;color:var(--muted)}
-.job ul{margin:12px 0 0;padding-left:18px}.job li{margin:7px 0}.job li::marker{color:var(--cy)}
-@media(max-width:720px){.job{grid-template-columns:1fr;gap:6px;padding:20px 18px}.xp{padding-left:26px}.job::before{left:-24px}.xp::before,.beam{left:4px}}
-
-/* projects */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-.tab{border:1px solid var(--line2);background:rgba(14,22,38,.6);color:var(--muted);border-radius:8px;padding:0 15px;min-height:40px;font:500 13.5px "JetBrains Mono",monospace;cursor:pointer;transition:all .2s}
-.tab:hover{color:var(--ink);border-color:var(--cy)}
-.tab[aria-pressed=true]{background:var(--grad);color:var(--on);border-color:transparent;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
-@media(max-width:780px){.grid{grid-template-columns:1fr}}
-.card{--mx:50%;--my:0%;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
-.card .spot{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(34,211,238,.12),transparent 45%);opacity:0;transition:opacity .3s}
-.card:hover{border-color:rgba(34,211,238,.45);box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 30px rgba(34,211,238,.08)}
-.card:hover .spot{opacity:1}
-.card>*{position:relative}
-.card .cn{position:absolute}
-.card[hidden]{display:none}
-.meta{font:500 12.5px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.04em}
-.metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.18)}
-.metric b{font-family:"Chakra Petch",sans-serif;font-size:26px;font-weight:700;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.metric span{font-size:13.5px;color:var(--muted)}
-.card p{color:var(--muted);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font:500 12px "JetBrains Mono",monospace;padding:4px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);background:rgba(5,7,13,.4)}
-.acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:4px;font-size:14px;font-weight:600;align-items:center}
-.acts button{background:none;border:0;padding:0;color:var(--vi);font:600 14px "Space Grotesk",sans-serif;cursor:pointer;min-height:32px}
-.acts button::before{content:"◈ "}
-.acts button:hover{text-decoration:underline}
-.more{margin-top:48px}
-.more h3{font-size:22px}
-.rows{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
-.row{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;transition:background .2s}
-.row:last-child{border-bottom:0}
-.row:hover{background:rgba(34,211,238,.05)}
-.row b{font-weight:600;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--ink)}.row span{color:var(--muted)}
-.row a{white-space:nowrap;font-weight:600;font-size:14px}
-@media(max-width:720px){.row{grid-template-columns:1fr;gap:4px}}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-@media(max-width:880px){.skills{grid-template-columns:1fr}}
-.sk{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.sk h3{font-size:17px;display:flex;align-items:center;gap:10px}
-.sk h3::before{content:"";width:8px;height:8px;background:var(--cy);box-shadow:0 0 10px var(--cy);transform:rotate(45deg)}
-.sk div{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.sk span{font-size:14px;padding:6px 11px;border-radius:8px;background:rgba(5,7,13,.45);border:1px solid var(--line2);transition:border-color .2s,color .2s,box-shadow .2s,opacity .5s,transform .5s;transition-delay:0s,0s,0s,calc(var(--i)*45ms),calc(var(--i)*45ms)}
-.sk span:hover{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px rgba(34,211,238,.2)}
-.sk.rv span{opacity:0;transform:translateY(6px)}
-.sk.rv.in span{opacity:1;transform:none}
-
-/* education */
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
-@media(max-width:780px){.edu{grid-template-columns:1fr}}
-.ed{display:flex;gap:16px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.ed img{width:54px;height:54px;object-fit:contain;flex:none;background:#fff;border-radius:10px;padding:5px}
-.ed .ini{width:54px;height:54px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:var(--cy);font:700 17px "Chakra Petch",sans-serif}
-.ed p{color:var(--muted);font-size:15px;margin-top:4px}
-.pubs{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
-.pub{padding:18px 20px;border-bottom:1px solid var(--line)}
-.pub:last-child{border-bottom:0}
-.pub b{font-weight:600}.pub span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
-
-/* contact terminal */
-.term{max-width:860px;background:rgba(8,12,22,.85);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(34,211,238,.06)}
-.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(16,24,40,.8);font:500 12.5px "JetBrains Mono",monospace;color:var(--dim)}
-.tbar i{width:11px;height:11px;border-radius:50%;background:#3a4558}
-.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
-.tbar span{margin-left:8px}
-.tbody{padding:clamp(24px,4vw,40px)}
-.prompt{font:500 14px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:16px}
-.prompt b{color:var(--ok);font-weight:500}.prompt .cur{display:inline-block;width:9px;height:16px;background:var(--cy);vertical-align:-3px;margin-left:4px;animation:caret 1s steps(1) infinite}
-.addr{margin-top:20px;font:500 14.5px "JetBrains Mono",monospace;color:var(--muted)}
-.addr a{color:var(--cy)}
-footer{font:13px "JetBrains Mono",monospace;color:var(--dim);padding:28px 0 36px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-/* motion */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media(max-width:920px){.hero .wrap{grid-template-columns:1fr}.chat{height:540px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.sk.rv span{opacity:1;transform:none}.figs .fig::after{transform:scaleX(1)}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="gridbg" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="prog" id="prog" aria-hidden="true"></div>
 
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="none" stroke="#22d3ee" stroke-width="1.6"/><g class="spin"><circle cx="16" cy="16" r="9" fill="none" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="3 4"/></g><circle cx="16" cy="16" r="3" fill="#22d3ee"/></svg>Sujith Reddy Venna</a>
-    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-    <div class="links" id="links">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-      <a href="#assistant" class="nask">Ask my AI</a>
-    </div>
-  </div>
-</nav>
+<div class="scene" aria-hidden="true"><img id="scene" src="assets/scene.svg" alt=""></div>
+<canvas id="petals" aria-hidden="true"></canvas>
 
-<header class="hero" id="top">
-  <div class="floor" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <div class="who">
-        <div class="ava"><i class="r1"></i><i class="r2"></i><img src="assets/sujith-480.jpg" alt="Sujith Reddy Venna" width="70" height="70"><i class="scan"></i></div>
-        <div><b><span class="dot"></span>Open to new roles</b><span>M.S. Computer Science (ML), George Mason University</span></div>
-      </div>
-      <p class="kick">// machine learning <i>·</i> systems <i>·</i> data</p>
-      <h1 class="dec" aria-label="Sujith Reddy Venna"><span class="ln1">Sujith Reddy</span><span class="ln2 grad">Venna</span></h1>
-      <p class="roles"><span class="pre">&gt;</span> I work as a <span class="rot" id="rot">Machine Learning Engineer</span></p>
-      <p class="lede">Research Intern in an NSF-funded machine learning group at George Mason, where my active learning loop reached the same target recall with 45% fewer expensive simulation runs. Before that, a software engineering internship and two years building web applications and ML features for client businesses.</p>
-      <div class="cta">
-        <a class="btn pri" href="#projects">See my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-      <div class="mini">
-        <a href="https://github.com/Venna-Sujith-Reddy" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/vennasujithreddy" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://doi.org/10.26434/chemrxiv.15012588/v1" target="_blank" rel="noopener">ChemRxiv preprint</a>
-      </div>
-    </div>
-
-    <div id="assistant">
-      <div id="chatHome">
-        <section class="chat hud" id="chat" aria-label="Ask my AI about Sujith">
-          <header>
-            <div class="av" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4v4" stroke="#04121c" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.5" r="2" fill="#04121c"/><rect x="6" y="8.5" width="20" height="16" rx="5" stroke="#04121c" stroke-width="2.2"/><rect class="eye" x="10.5" y="14" width="3.6" height="4.5" rx="1.6" fill="#04121c"/><rect class="eye" x="17.9" y="14" width="3.6" height="4.5" rx="1.6" fill="#04121c"/><path d="M3 15v4M29 15v4" stroke="#04121c" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 28h7" stroke="#04121c" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-            <div><b>Ask my AI <em>online</em></b><small>Answers only from my resume, and says so when it does not know</small></div>
-            <button class="x" id="close" aria-label="Close assistant">&#10005;</button>
-          </header>
-          <i class="cn" aria-hidden="true"></i>
-          <div class="log" id="log" aria-live="polite"></div>
-          <div class="chips" id="chips"></div>
-          <form class="ask" id="ask" autocomplete="off">
-            <input id="q" maxlength="200" placeholder="Ask about projects, skills, experience" aria-label="Your question">
-            <button aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-          </form>
-          <p class="note">Runs in your browser. Nothing you type is sent anywhere.</p>
-        </section>
-      </div>
-    </div>
-  </div>
+<header class="top">
+  <a class="brand" href="#home" data-go="home">
+    <span class="seal" aria-hidden="true">SV</span>
+    <span class="bname"><b>Sujith Reddy Venna</b><small>ML · Software · Data</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Pages">
+    <a href="#home" data-go="home">Home</a>
+    <a href="#results" data-go="results">Results</a>
+    <a href="#experience" data-go="experience">Experience</a>
+    <a href="#projects" data-go="projects">Projects</a>
+    <a href="#skills" data-go="skills">Skills</a>
+    <a href="#education" data-go="education">Education</a>
+    <a href="#contact" data-go="contact">Contact</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="Open the page list" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="tt" id="tt"></div></div>
+<main class="stage" id="stage">
 
-<main>
-<section class="band" id="results">
-  <div class="wrap">
-    <p class="eyebrow rv"><span>01</span>results.log</p>
-    <h2 class="rv dec">Results I can point to</h2>
-    <p class="lede rv">Every number here is from my research or my public repositories, and each repository states its own limits.</p>
-    <div class="figs rv">
-      <div class="fig"><b data-n="45" data-s="%">0%</b><span>fewer expensive simulation runs to reach baseline recall (1,090 vs 1,990)</span></div>
-      <div class="fig"><b data-n="99.6" data-d="1" data-s="%">0%</b><span>of 2,409,270 raw records filtered out, leaving 8,657 validated rows</span></div>
-      <div class="fig"><b data-n="0.750" data-d="3">0</b><span>nDCG@10 from a learned ranker, up from a 0.689 BM25 baseline</span></div>
-      <div class="fig"><b data-n="185" data-s=" ms">0</b><span>to replay 100,000 jobs after a crash in my C++17 job queue</span></div>
+<section class="page" id="home" data-label="Home" data-kanji="序" aria-labelledby="h-home">
+  <div class="sheet">
+    <svg class="sprig" viewBox="0 0 220 120" aria-hidden="true"><path d="M2 8 C60 18 110 30 214 96" class="twig"/><path d="M80 24 C96 10 112 8 130 6" class="twig thin"/><path d="M150 56 C160 40 176 34 194 32" class="twig thin"/>
+      <g class="blos"><use href="#flw" x="124" y="2"/><use href="#flw" x="190" y="26"/><use href="#flw" x="208" y="92"/><use href="#flw" x="98" y="30"/><use href="#flw" x="160" y="62"/></g></svg>
+    <div class="home">
+      <div class="intro">
+        <div class="who">
+          <img src="assets/sujith-480.jpg" alt="Portrait of Sujith Reddy Venna" width="72" height="90">
+          <div><b><i class="dot"></i>Open to new roles</b><span>M.S. Computer Science (Machine Learning), George Mason University</span></div>
+        </div>
+        <h1 id="h-home" tabindex="-1">Sujith Reddy Venna</h1>
+        <p class="roles">Machine Learning Engineer <i>·</i> Software Engineer <i>·</i> Data Scientist</p>
+        <p class="lede">Research Intern in an NSF-funded machine learning group at George Mason, where my active learning loop reached the same target recall with 45% fewer expensive simulation runs. Before that, a software engineering internship and two years building web applications and ML features for client businesses.</p>
+        <div class="cta">
+          <a class="btn pri" href="#projects" data-go="projects">See my work</a>
+          <a class="btn" href="#contact" data-go="contact">Get in touch</a>
+        </div>
+        <div class="mini">
+          <a href="https://github.com/Venna-Sujith-Reddy" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/vennasujithreddy" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://doi.org/10.26434/chemrxiv.15012588/v1" target="_blank" rel="noopener">ChemRxiv preprint</a>
+        </div>
+        <p class="hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> turn the pages, or swipe</p>
+      </div>
+      <div class="chat-home" id="chatHome"></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="experience">
-  <div class="wrap">
-    <p class="eyebrow rv"><span>02</span>experience.timeline</p>
-    <h2 class="rv dec">Experience</h2>
-    <div class="xp" id="xp"><i class="beam" id="beam" aria-hidden="true"></i>
-      <article class="job rv">
-        <div class="when">Aug 2026 to Present</div>
-        <div>
-          <h3>Research Intern, Machine Learning and Quantum Materials<span>George Mason University</span></h3>
-          <p class="ctx">NSF-funded project in Prof. Andre Clayborne's group building ML that cuts how many expensive simulation runs a study needs.</p>
-          <ul>
-            <li>Built an uncertainty and diversity based active learning loop in Python that reached baseline target recall with 45% fewer expensive labeling runs (1,090 vs 1,990), measured across 48 paired experiments on a 3,000-sample pool.</li>
-            <li>Built the Python and PyTorch data pipeline that turned 2,409,270 raw records into 8,657 validated training candidates (a 99.6% cut), with a validation check at every stage.</li>
-            <li>Traced corrupted training labels to an output-parsing bug, removed the affected records, and reran all 48 experiments as SLURM jobs on the Linux cluster so every reported number is reproducible.</li>
-            <li>Automated the cluster job workflow, writing the spec and tests first. Wrote the first-author ChemRxiv preprint.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job rv">
-        <div class="when">Aug 2025 to May 2026</div>
-        <div>
-          <h3>Software Development Engineer Intern<span>George Mason University, Mason Capital</span></h3>
-          <p class="ctx">GMU's capital planning office, which tracks building and spending decisions across four campuses.</p>
-          <ul>
-            <li>Led development of a four-campus spending analytics application with a React and TypeScript front end and Python and Java services over SQL, used by departments to review expenditure anomalies.</li>
-            <li>Deployed and ran the services on AWS EC2 and owned the change-review workflow, with validation checks and peer code review on every proposed update.</li>
-            <li>Worked in short iterations with non-technical departments, turning their reporting needs into features and walking them through the results.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job rv">
-        <div class="when">2022 to 2024</div>
-        <div>
-          <h3>Web Development and Applied Machine Learning<span>Looma AI</span></h3>
-          <p class="ctx">Built web applications and ML features for client businesses.</p>
-          <ul>
-            <li>Built client web applications in Python, Java, JavaScript/TypeScript and SQL with model predictions wired directly into user workflows.</li>
-            <li>Debugged integration defects between application inputs and model outputs that were degrading ML features clients relied on.</li>
-          </ul>
-        </div>
-      </article>
+<section class="page" id="results" data-label="Results" data-kanji="成果" aria-labelledby="h-results">
+  <div class="sheet">
+    <div class="ph"><span class="pn">02</span><h2 id="h-results" tabindex="-1">Results I can point to</h2></div>
+    <p class="lede">Every number here is from my research or my public repositories, and each repository states its own limits.</p>
+    <div class="figs">
+      <div class="fig"><b data-n="45" data-s="%">45%</b><span>fewer expensive simulation runs to reach baseline recall (1,090 vs 1,990)</span><i class="bar" style="--w:.45"></i></div>
+      <div class="fig"><b data-n="99.6" data-d="1" data-s="%">99.6%</b><span>of 2,409,270 raw records filtered out, leaving 8,657 validated rows</span><i class="bar" style="--w:.996"></i></div>
+      <div class="fig"><b data-n="0.750" data-d="3">0.750</b><span>nDCG@10 from a learned ranker, up from a 0.689 BM25 baseline</span><i class="bar" style="--w:.75"></i></div>
+      <div class="fig"><b data-n="185" data-s=" ms">185 ms</b><span>to replay 100,000 jobs after a crash in my C++17 job queue</span><i class="bar" style="--w:.185"></i></div>
+    </div>
+    <p class="aside">The Projects page shows how each one was measured, with charts drawn from the same numbers.</p>
+  </div>
+</section>
+
+<section class="page" id="experience" data-label="Experience" data-kanji="経歴" aria-labelledby="h-experience">
+  <div class="sheet">
+    <div class="ph"><span class="pn">03</span><h2 id="h-experience" tabindex="-1">Experience</h2></div>
+    <div class="split">
+      <div class="index" role="tablist" aria-label="Roles" aria-orientation="vertical" id="xpTabs" data-noswipe></div>
+      <div class="leaf" id="xpLeaf" role="tabpanel" tabindex="0"></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="projects">
-  <div class="wrap">
-    <p class="eyebrow rv"><span>03</span>projects.build</p>
-    <h2 class="rv dec">Projects</h2>
-    <p class="lede rv">Each one is built, tested and measured. Ask the assistant about any of them for the details.</p>
-    <div class="tabs rv" role="group" aria-label="Filter projects">
-      <button class="tab" data-f="all" aria-pressed="true">All</button>
-      <button class="tab" data-f="ml" aria-pressed="false">Machine learning</button>
-      <button class="tab" data-f="swe" aria-pressed="false">Systems</button>
-      <button class="tab" data-f="ds" aria-pressed="false">Data science</button>
+<section class="page" id="projects" data-label="Projects" data-kanji="作品" aria-labelledby="h-projects">
+  <div class="sheet">
+    <div class="ph"><span class="pn">04</span><h2 id="h-projects" tabindex="-1">Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters" data-noswipe>
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="ml" aria-pressed="false">Machine learning</button>
+        <button data-f="swe" aria-pressed="false">Systems</button>
+        <button data-f="ds" aria-pressed="false">Data science</button>
+        <button data-f="more" aria-pressed="false">Earlier builds</button>
+      </div>
     </div>
-    <div class="grid" id="grid"></div>
-
-    <div class="more rv">
-      <h3>More on GitHub</h3>
-      <p class="lede">Earlier builds and from-scratch implementations.</p>
-      <div class="rows" id="rows"></div>
+    <div class="split proj">
+      <div class="index" role="tablist" aria-label="Projects" aria-orientation="vertical" id="pjTabs" data-noswipe></div>
+      <div class="leaf" id="pjLeaf" role="tabpanel" tabindex="0"></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="skills">
-  <div class="wrap">
-    <p class="eyebrow rv"><span>04</span>skills.stack</p>
-    <h2 class="rv dec">Skills</h2>
+<section class="page" id="skills" data-label="Skills" data-kanji="技術" aria-labelledby="h-skills">
+  <div class="sheet">
+    <div class="ph"><span class="pn">05</span><h2 id="h-skills" tabindex="-1">Skills</h2></div>
     <div class="skills" id="sk"></div>
   </div>
 </section>
 
-<section class="band" id="education">
-  <div class="wrap">
-    <p class="eyebrow rv"><span>05</span>education.pubs</p>
-    <h2 class="rv dec">Education and publications</h2>
+<section class="page" id="education" data-label="Education" data-kanji="学歴" aria-labelledby="h-education">
+  <div class="sheet">
+    <div class="ph"><span class="pn">06</span><h2 id="h-education" tabindex="-1">Education and publications</h2></div>
     <div class="edu">
-      <div class="ed rv"><img src="assets/gmu-logo.png" alt="George Mason University logo"><div><h3>M.S. Computer Science (Machine Learning)</h3><p>George Mason University, May 2026. GPA 4.00 / 4.00</p><p>Coursework: Machine Learning, Deep Learning, Computer Vision, NLP, Transformer Architectures</p></div></div>
-      <div class="ed rv"><div class="ini" aria-hidden="true">JN</div><div><h3>B.Tech</h3><p>JNTUH College of Engineering Hyderabad, 2024. CGPA 3.80 / 4.00</p></div></div>
+      <div class="ed"><img src="assets/gmu-logo.png" alt="George Mason University logo" width="96" height="62"><div><h3>M.S. Computer Science (Machine Learning)</h3><p>George Mason University, May 2026. GPA <b>4.00 / 4.00</b></p><p class="sub">Coursework: Machine Learning, Deep Learning, Computer Vision, NLP, Transformer Architectures</p></div></div>
+      <div class="ed"><span class="ini" aria-hidden="true">JN</span><div><h3>B.Tech</h3><p>JNTUH College of Engineering Hyderabad, 2024. CGPA <b>3.80 / 4.00</b></p></div></div>
     </div>
-    <div class="pubs rv">
+    <h3 class="sub-h">Publications</h3>
+    <div class="pubs">
       <div class="pub"><b>First author, "Gap-weighted diversity space for pool-based molecular screening and why the metric decides whether active learning helps"</b><span>ChemRxiv preprint, 2026. <a href="https://doi.org/10.26434/chemrxiv.15012588/v1" target="_blank" rel="noopener">Read the preprint</a></span></div>
       <div class="pub"><b>"Selective Scanning for Person of Interest Recognition" (YOLO detection, SORT tracking, face recognition)</b><span>Macaw International Journal MIJARCSE, Dec 2023. <a href="https://www.macawpublications.com/Journals/index.php/MIJARCSE/article/view/8" target="_blank" rel="noopener">Read the paper</a></span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="contact">
-  <div class="wrap">
-    <p class="eyebrow rv"><span>06</span>contact.sh</p>
-    <div class="term rv"><div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>sujith@portfolio: ~/contact</span></div>
-    <div class="tbody">
-    <p class="prompt" aria-hidden="true"><b>$</b> ./reach-out sujith<span class="cur"></span></p>
-    <h2 class="dec">Let's talk</h2>
-    <p class="lede">Open to Machine Learning Engineer, Software Engineer and Data Scientist roles. Email is the fastest way to reach me.</p>
-    <div class="cta">
-      <a class="btn pri" href="mailto:vennasujithreddy4@gmail.com">Email me</a>
-      <a class="btn" href="https://linkedin.com/in/vennasujithreddy" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/Venna-Sujith-Reddy" target="_blank" rel="noopener">GitHub</a>
+<section class="page" id="contact" data-label="Contact" data-kanji="連絡" aria-labelledby="h-contact">
+  <div class="sheet">
+    <div class="contact">
+      <svg class="enso" viewBox="0 0 204 204" aria-hidden="true"><path d="M145.9 20.5 L152.1 23.0 L157.9 26.5 L163.7 30.2 L169.0 34.5 L173.7 39.5 L178.3 44.7 L183.1 49.8 L186.5 55.9 L189.8 62.1 L193.3 68.3 L195.2 75.2 L197.4 82.0 L198.4 89.0 L199.2 96.1 L199.0 103.2 L199.0 110.4 L198.2 117.5 L196.5 124.5 L194.6 131.4 L191.9 138.1 L188.4 144.3 L185.3 150.8 L181.2 156.6 L176.6 162.0 L171.6 167.0 L166.8 172.3 L161.1 176.4 L155.3 180.5 L149.3 184.1 L142.9 187.0 L136.5 189.8 L129.7 191.4 L123.1 193.4 L116.2 194.2 L109.4 195.2 L102.5 195.3 L95.7 194.4 L88.9 193.6 L82.2 192.5 L75.5 191.4 L69.2 188.8 L62.9 186.4 L56.9 183.2 L51.0 180.0 L45.4 176.2 L40.1 172.0 L34.9 167.7 L30.2 162.9 L25.6 157.9 L21.7 152.3 L17.8 146.7 L14.6 140.7 L11.6 134.6 L9.5 128.1 L7.9 121.5 L5.9 114.9 L4.8 108.1 L4.4 101.3 L4.7 94.4 L5.1 87.5 L6.6 80.8 L7.6 74.0 L9.9 67.4 L12.7 61.1 L15.9 55.0 L18.8 48.8 L22.7 43.1 L27.7 38.2 L32.1 33.0 L37.4 28.6 L42.8 24.5 L48.4 20.5 L54.1 16.8 L60.2 13.8 L66.8 11.9 L73.2 9.5 L79.9 8.5 L86.5 7.0 L93.3 6.8 L100.0 6.5 L100.0 11.1 L93.5 10.6 L87.1 11.3 L80.6 11.7 L74.4 13.5 L68.0 15.0 L62.2 17.9 L56.3 20.7 L50.4 23.6 L44.9 27.2 L40.0 31.5 L35.6 36.4 L31.0 41.0 L27.7 46.8 L24.3 52.2 L20.8 57.7 L18.5 63.7 L16.8 69.9 L15.4 76.2 L13.9 82.3 L13.7 88.6 L13.5 94.9 L14.2 101.1 L15.0 107.2 L16.2 113.3 L17.3 119.3 L19.8 124.9 L22.5 130.3 L25.2 135.7 L28.4 140.7 L31.7 145.6 L35.7 150.0 L39.5 154.5 L43.8 158.4 L48.2 162.2 L53.0 165.6 L58.0 168.5 L63.1 171.3 L68.4 173.5 L73.8 175.6 L79.4 176.9 L84.9 178.7 L90.6 179.7 L96.3 180.3 L102.1 179.9 L107.8 179.7 L113.7 179.5 L119.3 178.2 L125.1 177.2 L130.5 175.1 L136.1 173.1 L141.3 170.5 L146.6 167.8 L151.7 164.7 L156.2 160.8 L161.2 157.4 L165.3 152.9 L169.1 148.1 L172.5 143.2 L176.3 138.2 L178.7 132.6 L181.0 126.9 L183.2 121.1 L184.5 115.1 L185.8 109.0 L186.8 102.8 L186.6 96.6 L186.5 90.3 L185.4 84.2 L184.4 78.0 L182.3 72.1 L180.7 65.9 L178.1 60.2 L174.7 54.9 L171.8 49.3 L167.9 44.2 L163.5 39.8 L159.0 35.3 L154.3 31.1 L149.2 27.4 L144.1 23.6 Z"/></svg>
+      <span class="pn">07</span>
+      <h2 id="h-contact" tabindex="-1">Let's talk</h2>
+      <p class="lede">Open to Machine Learning Engineer, Software Engineer and Data Scientist roles. Email is the fastest way to reach me.</p>
+      <div class="cta">
+        <a class="btn pri" href="mailto:vennasujithreddy4@gmail.com">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/vennasujithreddy" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Venna-Sujith-Reddy" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="addr">vennasujithreddy4@gmail.com <i>·</i> <a href="tel:+15713561355">571-356-1355</a></p>
+      <p class="foot">© <span id="yr">2026</span> Sujith Reddy Venna <i>·</i> runs entirely in your browser</p>
     </div>
-    <p class="addr">vennasujithreddy4@gmail.com &nbsp;·&nbsp; <a href="tel:+15713561355">571-356-1355</a></p>
-    </div></div>
   </div>
 </section>
-</main>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Sujith Reddy Venna</span><span>// runs entirely in your browser</span></div></footer>
 
-<button class="fab" id="fab" aria-label="Open the assistant"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4v4" stroke="#04121c" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.5" r="2" fill="#04121c"/><rect x="6" y="8.5" width="20" height="16" rx="5" stroke="#04121c" stroke-width="2.2"/><rect class="eye" x="10.5" y="14" width="3.6" height="4.5" rx="1.6" fill="#04121c"/><rect class="eye" x="17.9" y="14" width="3.6" height="4.5" rx="1.6" fill="#04121c"/><path d="M3 15v4M29 15v4" stroke="#04121c" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 28h7" stroke="#04121c" stroke-width="2.2" stroke-linecap="round"/></svg>Ask my AI</button>
+</main>
+
+<footer class="pager" id="pager">
+  <button class="turn prev" id="prev" aria-label="Previous page"><span class="arr" aria-hidden="true">←</span><span class="tl" id="prevL"></span></button>
+  <div class="dots" id="dots"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <button class="turn next" id="next" aria-label="Next page"><span class="tl" id="nextL"></span><span class="arr" aria-hidden="true">→</span></button>
+</footer>
+
+<section class="chat" id="chat" aria-label="Ask my AI about Sujith">
+  <header>
+    <span class="hanko" aria-hidden="true">問</span>
+    <div><b>Ask my AI</b><small>Answers only from my resume, and says so when it does not know</small></div>
+    <button class="x" id="close" aria-label="Close the assistant">✕</button>
+  </header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips" data-noswipe></div>
+  <form class="ask" id="ask" autocomplete="off">
+    <input id="q" maxlength="200" placeholder="Ask about projects, skills, experience" aria-label="Your question">
+    <button aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <p class="note">Runs in your browser. Nothing you type is sent anywhere.</p>
+</section>
+
+<button class="fab" id="fab" aria-label="Open the assistant" aria-expanded="false" aria-controls="dock"><span class="hanko" aria-hidden="true">問</span>Ask my AI</button>
 <div class="dock" id="dock" role="dialog" aria-label="Assistant"></div>
 
-<script>
-{
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const R = {ml:'ML Engineer resume', swe:'Software Engineer resume', ds:'Data Scientist resume', all:'All three resumes'};
-const GH = 'https://github.com/Venna-Sujith-Reddy/';
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flw" viewBox="-12 -12 24 24" overflow="visible"><g fill="#f2b6c4"><ellipse cx="0" cy="-5.6" rx="3.9" ry="5"/><ellipse cx="0" cy="-5.6" rx="3.9" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-5.6" rx="3.9" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-5.6" rx="3.9" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-5.6" rx="3.9" ry="5" transform="rotate(288)"/></g><circle r="1.8" fill="#b9506a"/></symbol></defs></svg>
 
-/* ---------- projects (facts from the resumes; GNN text kept from the current site) ---------- */
-const P = [
- {t:'3D Bin Packing Optimizer', y:'2026', f:'swe ml', m:['123 of 135','small orders packed optimally by the fast heuristic, checked against CP-SAT proofs'],
-  d:'Packs boxes into as few cartons as possible. An extreme point heuristic answers a 100 item order in under 0.1 s, an exact OR-Tools CP-SAT model proves the optimum on orders up to about 40 items, and a large neighbourhood search step merges half empty cartons (one carton saved on 24 of 180 large orders). Live 3D demo in the browser.',
-  tags:['Python','OR-Tools CP-SAT','Heuristics','three.js'], link:['projects/bin-packing/','Try the live demo'], ask:'bin packing'},
- {t:'Robot Pick and Place Simulation', y:'2026', f:'swe ml', m:['180 of 180','objects placed in the tray across 60 random scenes, zero collisions'],
-  d:'A 5 joint arm in MuJoCo finds objects with an overhead depth camera, plans a path over a wall with RRT-Connect and places them in a tray. I wrote the perception, inverse kinematics, collision checking, minimum jerk trajectories and gravity compensation. Objects located to 0.47 mm median error; planning takes 0.08 s median.',
-  tags:['Python','MuJoCo','Motion planning','Inverse kinematics'], link:['projects/robot-pick-and-place/','Watch the robot'], ask:'pick and place'},
- {t:'Grasp Detection CNN', y:'2026', f:'ml', m:['95% vs 55%','first grasp correct on L shaped parts, learned vs PCA baseline'],
-  d:'A GG-CNN style network (183K parameters) predicts grasp quality, angle and width at every pixel of a depth image in about 10 ms on a CPU. Trained on 4,000 simulated scenes labelled automatically, then plugged into the pick and place robot: with tightly packed L shaped parts it placed 120 of 120 against 115 for the PCA baseline.',
-  tags:['PyTorch','Computer vision','MuJoCo','CNN'], link:['projects/grasp-detection/','See the results'], ask:'grasp detection'},
- {t:'MolecularLens: active learning for screening', y:'2025 to 2026', f:'ml ds', m:['45%','fewer expensive runs at the same target recall'],
-  d:'Uncertainty and diversity based selection, compared with three other strategies across 48 paired experiments on a 3,000-sample pool, using held-out R² and target recall with paired statistical tests. First-author ChemRxiv preprint.',
-  tags:['Active learning','Python','PyTorch','SLURM'], link:['https://doi.org/10.26434/chemrxiv.15012588/v1','Read the preprint'], ask:'active learning'},
- {t:'Durable Job Queue', y:'2026', f:'swe', m:['185 ms','to replay 100,000 jobs after a crash'],
-  d:'Crash-safe job queue with a worker pool, backoff retries, a dead-letter queue, a CRC-framed write-ahead log and rate limiting. 28 tests pass under ThreadSanitizer and AddressSanitizer, and kill -9 crash tests lost zero acknowledged jobs.',
-  tags:['C++17','Multithreading','Write-ahead log','POSIX'], link:[GH+'job-queue-cpp','View repo'], ask:'job queue'},
- {t:'Ranking and Retrieval System', y:'2026', f:'ml ds', m:['0.689 to 0.750','nDCG@10 over a BM25 baseline'],
-  d:'Hybrid BM25 plus dense retrieval with a gradient-boosted learned ranker on BEIR SciFact. Paired bootstrap CI excludes zero (Wilcoxon p < 0.001). A Qwen2.5 1.5B LLM reranker added no significant gain at 37x the cross-encoder latency.',
-  tags:['Learning to rank','BM25','Embeddings','LLM reranker'], link:[GH+'ranking-retrieval-llm-reranker','View repo'], ask:'ranking'},
- {t:'ML Inference Service', y:'2026', f:'ml swe', m:['2.6 ms','p50 latency, load tested locally'],
-  d:'FastAPI model server with request validation, prediction logging, Prometheus metrics and a PSI and KS drift monitor that caught a simulated input shift (PSI 0.34 against a 0.25 threshold). 100-row batches gave 60x the predictions per second. Docker, Terraform for AWS ECS and CI included.',
-  tags:['FastAPI','Docker','Terraform','Prometheus'], link:[GH+'ml-inference-service','View repo'], ask:'inference service'},
- {t:'A/B Test Analysis', y:'2026', f:'ds', m:['-0.82 pp','day-7 retention (95% CI -1.33 to -0.31)'],
-  d:'A 90,189-player mobile game test analyzed end to end: sample ratio check, power analysis (24,660 users per arm for a 1 pp effect), z-test confirmed by permutation, bootstrap and Bayesian checks, and a decision memo to keep the original design.',
-  tags:['Python','SciPy','statsmodels','Power analysis'], link:[GH+'ab-test-cookie-cats','View repo'], ask:'a/b test'},
- {t:'Vulnerability Detection with GNNs', y:'2025', f:'ml', m:['13 edge types','in code property graphs, team of 2'],
-  d:'Detects C/C++ vulnerabilities by learning over Code Property Graphs (AST, CFG, data flow) instead of flat token sequences, so the model sees how control and data actually move through a function. Built on PrimeVul with Joern and PyTorch Geometric; Phase 3 ResRGCN + Jumping Knowledge uses dual-objective training to classify functions and localize the vulnerable lines via supervised attention masks.',
-  tags:['PyTorch Geometric','RGCN','Joern','SLURM'], link:[GH+'vulnerability-detection-gnn','View repo'], ask:'gnn'},
- {t:'Distributed Key-Value Store', y:'Personal', f:'swe', m:['Raft','leader election, snapshots, failover'],
-  d:'A replicated key-value service with leader election, replicated logs, snapshots and node failover, with recovery tests under induced node failures and throughput profiling to see how it behaves when nodes go down.',
-  tags:['Go','Raft consensus','Linux'], ask:'key value store'},
- {t:'SciLens', y:'2025', f:'ml', m:['Cited','every claim points to a retrieved source'],
-  d:'A multi-agent research assistant that turns a question into a citation-backed brief. Each agent answer is grounded in sources retrieved from a pgvector store.',
-  tags:['LangGraph','Claude API','pgvector','FastAPI'], ask:'scilens'}
-];
-$('#grid').innerHTML = P.map(p => `<article class="card hud rv" data-f="${p.f}"><i class="spot"></i><i class="cn"></i>
-  <div class="meta">${esc(p.y)}</div><h3>${esc(p.t)}</h3>
-  <div class="metric"><b>${esc(p.m[0])}</b><span>${esc(p.m[1])}</span></div>
-  <p>${esc(p.d)}</p>
-  <div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-  <div class="acts">${p.link?`<a href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])}</a>`:''}<button data-ask="${esc(p.ask)}">Ask my AI about this</button></div>
-</article>`).join('');
-
-const M = [
- ['scratchGPT','Transformer language model built from first principles in PyTorch','scratchGPT'],
- ['PocketFlow-RAG','Agentic website question answering with Playwright scraping and cited answers',''],
- ['LSTM in NumPy','Recurrent cell written from the math, no framework','LSTM_USING_NUMPY'],
- ['SVM from scratch','Margin maximization and decision boundary coded by hand','Support-Vector-Machines-from-Scratch'],
- ['Autoencoders','Denoising autoencoder and imputation experiments','All_AutoEncoder_From_Scratch'],
- ['NLP from scratch','Word2vec and duplicate-question pair experiments','NLP-ALL-CODE-FROM-SCRATCH-'],
- ['Movie recommendation','Content-based recommender on TMDB data','Movie-Recommendation-Systems-Content-Based-'],
- ['US accidents EDA','When accidents peak by hour, weekday and month','Exploratory-Data-Analysis-On-Accidents-In-Usa'],
- ['Student performance','End-to-end ML pipeline from raw CSV to model','End-to-End-project-on-Student-Performance'],
- ['Ads CTR optimization','Thompson Sampling and UCB for ad selection','Ads-Optimization'],
- ['Crypto exchange app','Flutter mobile trading client','Crypto-Exchange-Application']
-];
-$('#rows').innerHTML = M.map(r => `<div class="row"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]?`<a href="${GH+r[2]}" target="_blank" rel="noopener">View repo</a>`:'<span></span>'}</div>`).join('');
-
-const S = [
- ['Languages',['Python','Java','C++','Go','JavaScript/TypeScript','SQL']],
- ['Machine learning',['PyTorch','PyTorch Geometric','scikit-learn','pandas','NumPy','Learning to rank','Active learning','Drift monitoring','LangGraph','Claude API']],
- ['Statistics',['A/B testing','Power analysis','Hypothesis testing','Bayesian analysis','Paired statistical tests','SciPy','statsmodels']],
- ['Systems',['Data structures and algorithms','Concurrency','Distributed systems','REST APIs','FastAPI','React','Node.js']],
- ['Infrastructure',['AWS EC2','Docker','Terraform','Prometheus','Linux','SLURM','Git','Playwright']]
-];
-/* ticker: the same skills, streaming past like a data feed */
-const TT = S.flatMap(g => g[1]); $('#tt').innerHTML = [...TT, ...TT].map(x=>`<span>${esc(x)}</span>`).join('');
-$('#sk').innerHTML = S.map(g => `<div class="sk rv"><h3>${esc(g[0])}</h3><div>${g[1].map((x,i)=>`<span style="--i:${i}">${esc(x)}</span>`).join('')}</div></div>`).join('');
-
-/* ---------- knowledge base for the assistant ---------- */
-const KB = [
- {id:'intro', k:'who summary yourself about overview background introduce introduction profile pitch quick tell sujith person candidate',
-  a:`<p>Sujith Reddy Venna is a machine learning engineer, software engineer and data scientist.</p><p>Sujith finished an M.S. in Computer Science (Machine Learning) at George Mason University in May 2026 with a 4.00 GPA, and since Aug 2026 has been a Research Intern in an NSF-funded ML group there. The headline result: an active learning loop that reached baseline target recall with 45% fewer expensive simulation runs.</p><p>Before that came a Software Development Engineer internship at GMU's Mason Capital office (Aug 2025 to May 2026) and web development and applied ML at Looma AI (2022 to 2024).</p>`,
-  s:R.all, f:['projects','roles','skills']},
- {id:'roles', k:'role roles open looking hiring position positions job jobs type interested want seeking target fulltime available',
-  a:`<p>Sujith is open to <b>Machine Learning Engineer</b>, <b>Software Engineer</b> and <b>Data Scientist</b> roles.</p>`, s:R.all, f:['fit','contact']},
- {id:'research', k:'current currently now research researcher intern internship gmu george mason clayborne nsf quantum materials lab group present machine',
-  a:`<p>Since Aug 2026 Sujith has been a Research Intern, Machine Learning and Quantum Materials, at George Mason University, in Prof. Andre Clayborne's NSF-funded group. The project builds ML that cuts how many expensive simulation runs a study needs.</p><ul><li>Active learning loop: same target recall with 45% fewer expensive runs (1,090 vs 1,990), across 48 paired experiments.</li><li>Data pipeline: 2,409,270 raw records down to 8,657 validated rows.</li><li>Found a label bug, fixed it and reran all 48 experiments on SLURM.</li><li>First-author ChemRxiv preprint.</li></ul>`,
-  s:R.ml+', Experience', f:['active','pipeline','pubs']},
- {id:'active', k:'active learning uncertainty diversity sampling selection strategy strategies 45 percent fewer runs recall experiment experiments paired 48 3000 pool molecularlens molecular screening biggest achievement proud impressive impact result results accomplishment',
-  a:`<p>Sujith built an uncertainty and diversity based active learning loop in Python. Across 48 paired experiments on a 3,000-sample pool, it reached baseline target recall with <b>1,090 expensive runs instead of 1,990, which is 45% fewer</b>.</p><p>Four selection strategies were compared on held-out R² and target recall, with paired statistical tests to decide the winner. The work is written up as a first-author ChemRxiv preprint.</p>`,
-  s:R.ds+', Experience', f:['pipeline','pubs','debug']},
- {id:'pipeline', k:'data pipeline pipelines cleaning clean records 99 2409270 million validation validated pandas etl quality preprocessing',
-  a:`<p>In the research role Sujith built a Python and PyTorch data pipeline that turned <b>2,409,270 raw records into 8,657 validated training candidates</b> (a 99.6% cut), with a validation check at every stage so models trained only on clean data.</p>`,
-  s:R.ml+', Experience', f:['debug','active']},
- {id:'debug', k:'bug bugs debug debugging label labels corrupt corrupted parsing parser root cause reproducible reproducibility slurm rerun problem solving challenge hardest difficult mistake failure',
-  a:`<p>A good example: Sujith traced corrupted training labels to an output-parsing bug, removed the affected records, and reran all 48 experiments as SLURM jobs on the Linux cluster so every reported number is reproducible.</p><p>At Looma AI, Sujith also debugged integration defects between application inputs and model outputs that were degrading ML features clients relied on.</p>`,
-  s:R.ml+', Experience', f:['testing','research']},
- {id:'mason', k:'mason capital sde software development engineer intern internship analytics application app spending expenditure anomalies react typescript campus campuses 2025 2026 planning office',
-  a:`<p>From Aug 2025 to May 2026 Sujith was a Software Development Engineer Intern at Mason Capital, George Mason's capital planning office, which tracks building and spending decisions across four campuses.</p><ul><li>Led development of a four-campus spending analytics application: React and TypeScript front end, Python and Java services over SQL, flagging departmental expenditure anomalies.</li><li>Deployed and ran the services on AWS EC2 and owned the change-review workflow, with validation checks and peer code review.</li><li>Worked in short iterations with non-technical departments, turning their reporting needs into features.</li></ul>`,
-  s:R.swe+', Experience', f:['looma','team']},
- {id:'looma', k:'looma previous company industry web development developer 2022 2023 2024 client clients before prior',
-  a:`<p>From 2022 to 2024 Sujith worked at <b>Looma AI</b> in web development and applied machine learning.</p><ul><li>Built client web applications in Python, Java, JavaScript/TypeScript and SQL with model predictions wired directly into user workflows.</li><li>Debugged integration defects between application inputs and model outputs that were degrading ML features clients relied on.</li></ul>`,
-  s:R.ml+', Experience', f:['mason','xp']},
- {id:'xp', k:'experience experiences work history worked jobs career timeline employment years professional',
-  a:`<ul><li><b>Aug 2026 to Present:</b> Research Intern, Machine Learning and Quantum Materials, George Mason University</li><li><b>Aug 2025 to May 2026:</b> Software Development Engineer Intern, Mason Capital, George Mason University</li><li><b>2022 to 2024:</b> Web Development and Applied Machine Learning, Looma AI</li></ul>`,
-  s:R.all, f:['research','mason','looma']},
- {id:'projects', k:'project projects built build portfolio github repo repos side work show showcase made create created',
-  a:`<p>Highlights:</p><ul><li><b>Durable Job Queue</b> (C++17): crash-safe, replays 100,000 jobs in 185 ms.</li><li><b>Ranking and Retrieval</b>: learned ranker lifts nDCG@10 from 0.689 to 0.750.</li><li><b>ML Inference Service</b>: FastAPI, Prometheus and drift monitoring.</li><li><b>A/B Test Analysis</b>: 90,189 players, power analysis and a decision memo.</li><li><b>Vulnerability Detection with GNNs</b>, <b>Distributed Key-Value Store</b> (Go, Raft) and <b>SciLens</b> (multi-agent research assistant).</li></ul>`,
-  s:R.all, f:['queue','ranking','abtest']},
- {id:'binpack', k:'bin packing pack packer packing 3d box boxes carton cartons pallet palletizing ortools or-tools cp-sat cpsat heuristic heuristics extreme point lns optimization optimizer logistics fulfillment',
-  a:`<p>The <b>3D Bin Packing Optimizer</b> packs a list of boxes into as few cartons as possible.</p><ul><li>A fast extreme point heuristic packs a 100 item order in under 0.1 s.</li><li>An exact OR-Tools CP-SAT model proved the optimum on all 135 small benchmark orders (8 to 16 items); the heuristic matched it on 123 of them.</li><li>A large neighbourhood search step asks CP-SAT to merge pairs of half empty cartons, saving a carton on 24 of 180 orders of 50 and 100 items.</li><li>Requiring full support under every item costs about 10% more cartons.</li></ul><p><a href="projects/bin-packing/">Try the live demo</a></p>`,
-  s:'Project repository', f:['queue','projects']},
- {id:'pickplace', k:'pick place pick-and-place robot arm robotics manipulation mujoco simulation simulator inverse kinematics ik rrt rrt-connect motion planning planner collision trajectory trajectories gravity compensation depth camera perception',
-  a:`<p>The <b>Robot Pick and Place Simulation</b> is a 5 joint arm in MuJoCo that clears objects from a table into a tray behind a wall.</p><ul><li>Perception: depth image to 3D points, one blob per object, PCA for the grasp angle and width (0.47 mm median position error).</li><li>Inverse kinematics by damped least squares, RRT-Connect planning with shortcutting, minimum jerk timing and gravity compensation.</li><li>180 of 180 objects placed across 60 random scenes, with zero wall or tray contact; a straight move would have collided every time.</li></ul><p><a href="projects/robot-pick-and-place/">Watch the robot</a></p>`,
-  s:'Project repository', f:['grasp','binpack']},
- {id:'grasp', k:'grasp grasps grasping gripper cnn convolutional ggcnn gg-cnn detection detector depth vision computer vision pytorch quality map l shaped',
-  a:`<p>The <b>Grasp Detection CNN</b> predicts where a parallel gripper should grab, from a depth image.</p><ul><li>GG-CNN style network, 183K parameters, about 10 ms per image on a CPU.</li><li>Trained on 4,000 simulated scenes with labels made automatically from the known object poses.</li><li>First grasp correct on 95% of L shaped parts, against 55% for the PCA baseline.</li><li>In the full robot loop with tightly packed L shapes: 120 of 120 placed against 115.</li></ul><p><a href="projects/grasp-detection/">See the results</a></p>`,
-  s:'Project repository', f:['pickplace','binpack']},
- {id:'queue', k:'job queue queues cpp c++17 write ahead log wal fsync durable durability crash crashes threadsanitizer addresssanitizer sanitizer multithreading multithreaded worker pool dead letter retries backoff rate limiting posix',
-  a:`<p>The <b>Durable Job Queue</b> is a crash-safe C++17 job queue with a worker pool, backoff retries, a dead-letter queue, a CRC-framed write-ahead log and rate limiting.</p><ul><li>28 tests pass under ThreadSanitizer and AddressSanitizer, and kill -9 crash tests lost zero acknowledged jobs.</li><li>An fsync per enqueue capped throughput near 290 jobs/s; batching 1,000 jobs per fsync raised it to 182,000.</li><li>Recovery replays 100,000 jobs in 185 ms. There is also a design note on sharding and scaling out.</li></ul><p><a href="${GH}job-queue-cpp" target="_blank" rel="noopener">View the repo</a></p>`,
-  s:R.swe+', Projects', f:['kv','testing']},
- {id:'kv', k:'key value kv store raft go golang distributed consensus replication replicated leader election snapshot snapshots failover nodes',
-  a:`<p>The <b>Distributed Key-Value Store</b> is a personal project in Go: a replicated key-value service using Raft consensus, with leader election, replicated logs, snapshots and node failover. Sujith ran recovery tests under induced node failures and profiled throughput to see how it behaves when nodes go down.</p>`,
-  s:R.swe+', Projects', f:['queue','languages']},
- {id:'infer', k:'inference service serving serve fastapi deploy deployment drift monitoring monitor prometheus docker terraform latency mlops production model server psi ks api batch batching',
-  a:`<p>The <b>ML Inference Service</b> is a FastAPI model server with request validation, prediction logging, Prometheus metrics and a PSI and KS drift monitor.</p><ul><li>The drift monitor caught a simulated input shift (PSI 0.34 against a 0.25 alert threshold).</li><li>2.6 ms p50 latency measured in local load tests, and 100-row batches gave 60x the predictions per second.</li><li>Docker, Terraform for AWS ECS and CI are included. The AWS config is validated in CI, not deployed.</li></ul><p><a href="${GH}ml-inference-service" target="_blank" rel="noopener">View the repo</a></p>`,
-  s:R.ml+', Projects', f:['cloud','ranking']},
- {id:'ranking', k:'ranking rank ranker retrieval search bm25 ndcg learning rerank reranker reranking beir scifact embedding embeddings dense hybrid recommendation recommender recsys qwen cross encoder information',
-  a:`<p>The <b>Ranking and Retrieval System</b> combines BM25 and dense retrieval with a gradient-boosted learned ranker on BEIR SciFact.</p><ul><li>nDCG@10 rose from 0.689 (BM25 baseline) to 0.750 over 300 held-out queries; the paired bootstrap CI excludes zero (Wilcoxon p < 0.001).</li><li>A Qwen2.5 1.5B LLM reranker added no significant gain (p = 0.09) at 37x the cross-encoder latency.</li></ul><p><a href="${GH}ranking-retrieval-llm-reranker" target="_blank" rel="noopener">View the repo</a></p>`,
-  s:R.ml+' and '+R.ds, f:['genai','abtest']},
- {id:'abtest', k:'abtest experiment experimentation cookie cats retention power analysis hypothesis significance bayesian bootstrap permutation causal ztest game players',
-  a:`<p>The <b>A/B Test Analysis</b> covers a 90,189-player mobile game test end to end: sample ratio check, power analysis (24,660 users per arm for a 1 pp effect), and a z-test confirmed by permutation, bootstrap and Bayesian checks.</p><p>Day-7 retention fell 0.82 pp (95% CI -1.33 to -0.31, p = 0.0016), and the decision memo recommends keeping the original design.</p><p><a href="${GH}ab-test-cookie-cats" target="_blank" rel="noopener">View the repo</a></p>`,
-  s:R.ds+', Projects', f:['ds','ranking']},
- {id:'gnn', k:'gnn gnns graph graphs neural network networks vulnerability vulnerabilities detection code property joern primevul rgcn gcn gat graphsage geometric security cpg',
-  a:`<p><b>Vulnerability Detection with GNNs</b> (2025, team of 2): Sujith co-built a pipeline that turns C/C++ functions from the PrimeVul dataset into code property graphs with 13 edge types using 48-core parallel generation, then benchmarked GCN, GAT, GraphSAGE and RGCN over a 128-configuration grid search.</p><p><a href="${GH}vulnerability-detection-gnn" target="_blank" rel="noopener">View the repo</a></p>`,
-  s:R.ml+', Projects', f:['projects','genai']},
- {id:'scilens', k:'scilens multi agent agents agentic langgraph research assistant citation citations pgvector claude api brief',
-  a:`<p><b>SciLens</b> (2025) is a multi-agent research assistant that turns a question into a citation-backed brief. Each agent answer is grounded in sources retrieved from a pgvector store, so every claim points to a real document. Built with Python, LangGraph, the Claude API, pgvector and FastAPI.</p>`,
-  s:R.ml+', Projects', f:['genai','projects']},
- {id:'genai', k:'ai llm llms genai generative gen large language model models prompt agent agents agentic rag transformer transformers openai gpt',
-  a:`<p>Sujith's LLM work on the resume:</p><ul><li><b>SciLens</b>: multi-agent assistant with LangGraph, the Claude API and pgvector retrieval, citing every claim.</li><li><b>Ranking and Retrieval</b>: measured a Qwen2.5 1.5B LLM reranker and found no significant gain at 37x the cross-encoder latency.</li></ul>`,
-  s:R.ml, f:['scilens','ranking']},
- {id:'pubs', k:'publication publications paper papers preprint chemrxiv journal published publish author macaw yolo sort face recognition computer vision detection tracking',
-  a:`<ul><li>First author, "Gap-weighted diversity space for pool-based molecular screening and why the metric decides whether active learning helps," ChemRxiv preprint, 2026. <a href="https://doi.org/10.26434/chemrxiv.15012588/v1" target="_blank" rel="noopener">Read it</a></li><li>"Selective Scanning for Person of Interest Recognition" (YOLO detection, SORT tracking, face recognition), Macaw International Journal MIJARCSE, Dec 2023.</li></ul>`,
-  s:R.ml+', Publications', f:['active','education']},
- {id:'education', k:'education degree degrees master masters ms gpa university college school bachelor bachelors btech jntuh george mason graduate graduated graduation coursework course courses grade grades study studied',
-  a:`<ul><li><b>M.S. Computer Science (Machine Learning)</b>, George Mason University, May 2026, GPA 4.00/4.00</li><li><b>B.Tech</b>, JNTUH College of Engineering Hyderabad, 2024, CGPA 3.80/4.00</li></ul><p>Coursework: Machine Learning, Deep Learning, Computer Vision, NLP, Transformer Architectures.</p>`,
-  s:R.all, f:['pubs','skills']},
- {id:'skills', k:'skill skills stack tech technologies technology tool tools framework frameworks proficient expertise strengths pytorch scikit numpy deep',
-  a:`<ul><li><b>Languages:</b> Python, Java, C++, Go, JavaScript/TypeScript, SQL</li><li><b>ML:</b> PyTorch, PyTorch Geometric, scikit-learn, pandas, NumPy, learning to rank, active learning, drift monitoring, LangGraph</li><li><b>Statistics:</b> A/B testing, power analysis, hypothesis testing, Bayesian analysis</li><li><b>Systems:</b> data structures and algorithms, concurrency, distributed systems, FastAPI, React, Node.js, REST APIs</li><li><b>Infrastructure:</b> AWS EC2, Docker, Terraform, Prometheus, Linux, SLURM, Git</li></ul>`,
-  s:R.all, f:['languages','cloud','ds']},
- {id:'languages', k:'language languages programming python java cpp go golang typescript javascript sql code coding',
-  a:`<p>Python, Java, C++, Go, JavaScript/TypeScript and SQL. Where they show up:</p><ul><li><b>C++17</b> for the Durable Job Queue</li><li><b>Go</b> for the Raft key-value store</li><li><b>React, TypeScript, Python and Java over SQL</b> at Mason Capital</li><li><b>Python and PyTorch</b> across the research and ML projects</li></ul>`,
-  s:R.swe, f:['queue','kv']},
- {id:'cloud', k:'cloud aws devops docker kubernetes k8s terraform ec2 ecs deploy deployed infrastructure ci cd gcp azure',
-  a:`<p>On the resume: <b>AWS EC2</b> (the Mason Capital services were deployed and run there), <b>Docker</b>, <b>Terraform</b> for AWS ECS in the inference service (validated in CI, not deployed), <b>Prometheus</b> metrics, and Linux and SLURM clusters for research jobs. Kubernetes, GCP and Azure are not on the resume.</p>`,
-  s:R.swe, f:['infer','mason']},
- {id:'ds', k:'data science scientist analytics analysis analyst sql pandas modeling predictive statistics statistical stats metrics insight insights dashboard',
-  a:`<p>For data science, the strongest evidence is:</p><ul><li>A 48-run paired experiment comparing four selection strategies, with held-out R² and target recall and paired statistical tests.</li><li>The A/B test analysis: power analysis, z-test, permutation, bootstrap and Bayesian checks, and a decision memo.</li><li>Spending analysis across four campuses in SQL and Python at Mason Capital, surfacing expenditure anomalies.</li></ul>`,
-  s:R.ds, f:['abtest','active']},
- {id:'dsa', k:'leetcode dsa algorithm algorithms data structures competitive programming codeforces coding interview problems solved',
-  a:`<p>Sujith has solved <b>1,000+ LeetCode problems</b> and competed in Codeforces Division 2 contests. Data structures and algorithms, concurrency and distributed systems are all on the resume.</p>`,
-  s:R.swe, f:['queue','kv']},
- {id:'team', k:'team teams teamwork collaboration collaborate communication communicate stakeholder stakeholders soft non technical leadership led lead leader others people',
-  a:`<ul><li>Led development of the four-campus analytics application at Mason Capital and owned its change-review workflow with peer code review.</li><li>Worked in short iterations with non-technical departments and walked them through results.</li><li>Explained model trade-offs to faculty who are not ML specialists.</li><li>Built the GNN vulnerability detection pipeline as a team of 2.</li></ul>`,
-  s:R.all, f:['mason','fit']},
- {id:'testing', k:'test tests testing tested quality code review reliability reliable sanitizer unit ci correctness validate',
-  a:`<ul><li>Job queue: 28 tests under ThreadSanitizer and AddressSanitizer, plus kill -9 crash tests that lost zero acknowledged jobs.</li><li>Mason Capital: validation checks and peer code review on every proposed update.</li><li>Research: a validation check at every pipeline stage, and all 48 experiments rerun reproducibly.</li></ul>`,
-  s:R.swe, f:['queue','debug']},
- {id:'fit', k:'why hire engineer impressive strength strengths strong fit good candidate stand standout unique best should choose qualified value bring',
-  a:`<p>Sujith's case, in the resume's own evidence:</p><ul><li><b>ML:</b> an active learning loop that cut expensive runs by 45%, a learned ranker from 0.689 to 0.750 nDCG@10, and a first-author preprint.</li><li><b>Software:</b> a crash-safe C++17 job queue tested under sanitizers, a Raft key-value store in Go, and services deployed on AWS EC2.</li><li><b>Data science:</b> a full A/B test analysis with power analysis and a decision memo.</li></ul>`,
-  s:R.all, f:['projects','contact']},
- {id:'contact', k:'contact email mail reach phone call linkedin connect get touch message resume cv download number',
-  a:`<p>Email is fastest: <a href="mailto:vennasujithreddy4@gmail.com">vennasujithreddy4@gmail.com</a>. Also on <a href="https://linkedin.com/in/vennasujithreddy" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Venna-Sujith-Reddy" target="_blank" rel="noopener">GitHub</a>, or by phone at 571-356-1355. For a copy of the resume, email works best.</p>`,
-  s:'Resume header', f:['roles','intro']},
- {id:'bot', k:'assistant chatbot bot chatgpt hallucinate hallucination robot',
-  a:`<p>I'm a small assistant built into this site. I match your question against facts taken from Sujith's resume and answer only from those, so I don't make things up. If the resume doesn't cover something, I say so. Everything runs in your browser and nothing you type is sent anywhere.</p>`,
-  s:'About this assistant', f:['intro','projects']}
-];
-
-const STOP = new Set('a an the is are was were be been am i you your yours me my we our us he she they them his her their it its of to in on at for with and or but if so do does did done have has had can could would should will shall may might what whats which who whom whose how when where there here this that these those tell show give about any some much many more most very please hey just also really like know please pls get got on into from by as than then out up does sujiths sujith venna reddy'.split(' '));
-const SYN = {cplusplus:'cpp',golang:'go',ml:'machine',ai:'ai',ms:'masters',mscs:'masters',grad:'graduate',uni:'university',repo:'project',repos:'project',app:'application',k8s:'kubernetes',js:'javascript',ts:'typescript',stats:'statistics',ds:'data',swe:'software',sde:'software',job:'job',internships:'internship',cv:'resume',llms:'llm',gnns:'gnn'};
-const norm = s => s.toLowerCase().replace(/c\+\+/g,' cpp ').replace(/\ba\s*\/\s*b\b|\ba\s+b\s+test|\bab\s+test/g,' abtest ').replace(/[^a-z0-9.%\s]/g,' ').replace(/\.(?!\d)/g,' ');
-const stem = w => w.length>4 ? w.replace(/(ings|ing|ed|es|s)$/,'') : w;
-const toks = s => norm(s).split(/\s+/).filter(Boolean).map(w=>SYN[w]||w).filter(w=>!STOP.has(w));
-const idx = KB.map(e => new Set(toks(e.k).map(stem)));
-const DF = {}; idx.forEach(set => set.forEach(w => DF[w]=(DF[w]||0)+1));
-const WEAK = new Set(['experience','work','worked','project','skill','know','good','use','used','built','build','make','example','detail','details']);
-const idf = w => Math.log(1 + KB.length/(DF[w]||KB.length)) * (WEAK.has(w) ? .35 : 1);
-
-const BLOCK = /\b(salary|salaries|pay|paid|compensation|ctc|visa|visas|sponsor|sponsorship|h1b|h-1b|opt|cpt|green card|citizen|citizenship|work authori[sz]ation|authori[sz]ed to work|how old|age|married|religion|religious|gender|race|caste|home address|where (do|does) .*live|where .*(based|located)|location|relocat\w*|notice period|start date|when can .*start|ssn|social security|politic\w*)\b/;
-const INTRO = /\b(who is|who's|whos|about (him|sujith|yourself)|introduce|summary|overview)\b/;
-const BOT = /\b(your name|are you (a |an )?(bot|ai|human|real|robot|gpt|chatgpt|llm)|who are you|what are you|how do you work|how does this (work|chat|bot|assistant))\b/;
-const HELLO = /^(hi|hello|hey|yo|good (morning|afternoon|evening)|hola|namaste)\b/;
-const THANKS = /^(thanks|thank you|thx|ty|cool|great|awesome|nice|ok|okay|got it)\b/;
-
-function answer(qRaw){
-  const q = qRaw.trim().toLowerCase();
-  if (HELLO.test(q) && q.split(/\s+/).length<6) return {a:`<p>Hi! I can tell you about Sujith's experience, projects, skills and publications. What would you like to know?</p>`, s:'', f:['intro','projects','roles']};
-  if (THANKS.test(q) && q.split(/\s+/).length<5) return {a:`<p>Happy to help. Anything else about Sujith's work?</p>`, s:'', f:['projects','contact']};
-  if (BOT.test(q)) { const e = KB.find(x=>x.id==='bot'); return {a:e.a, s:e.s, f:e.f}; }
-  if (BLOCK.test(q)) return {a:`<p>That isn't something I have in the facts I answer from, so I won't guess. Sujith can answer it directly at <a href="mailto:vennasujithreddy4@gmail.com">vennasujithreddy4@gmail.com</a>.</p>`, s:'Not in the resume', f:['roles','contact']};
-  const qt = toks(qRaw).map(stem);
-  const intro = () => { const e = KB[0]; return {a:e.a, s:e.s, f:e.f}; };
-  if (!qt.length) { if (HELLO.test(q)) return answer('hi'); return /\b(he|him|sujith|you)\b/.test(q) ? intro() : null; }
-  if (INTRO.test(q) && qt.length < 2) return intro();
-  const sc = KB.map((e,i) => {let v=0; qt.forEach(w => {if (idx[i].has(w)) v+=idf(w);}); return [v,i];}).sort((a,b)=>b[0]-a[0]);
-  if (sc[0][0] < 1.15) return null;
-  const e = KB[sc[0][1]];
-  const f = [...e.f]; if (sc[1][0] > sc[0][0]*0.7 && !f.includes(KB[sc[1][1]].id)) f.unshift(KB[sc[1][1]].id);
-  return {a:e.a, s:e.s, f:f.slice(0,3)};
-}
-const LABEL = {intro:'30-second summary',roles:'Which roles?',research:'Current role',active:'Biggest result',pipeline:'Data pipeline',debug:'A hard bug',mason:'Mason Capital internship',looma:'Looma AI',xp:'Work history',projects:'What has Sujith built?',binpack:'3D bin packing',pickplace:'Robot pick and place',grasp:'Grasp detection',queue:'The C++ job queue',kv:'Raft key-value store',infer:'Inference service',ranking:'Ranking system',abtest:'A/B test analysis',gnn:'GNN project',scilens:'SciLens',genai:'LLM experience',pubs:'Publications',education:'Education',skills:'Tech stack',languages:'Languages',cloud:'Cloud and DevOps',ds:'Data science work',dsa:'LeetCode',team:'Teamwork',testing:'Testing',fit:'Why hire Sujith?',contact:'How to reach Sujith',bot:'How do you work?'};
-const QFOR = {intro:'Give me the 30-second summary',projects:'What has Sujith built?',fit:'Why hire Sujith?'};
-const MISS = {a:`<p>I don't have that in the facts I answer from, and I'd rather not guess. Try asking about Sujith's projects, experience, skills or education, or email <a href="mailto:vennasujithreddy4@gmail.com">vennasujithreddy4@gmail.com</a>.</p>`, s:'Not in the resume', f:['intro','projects','skills']};
-
-/* ---------- chat UI ---------- */
-const log = $('#log'), chips = $('#chips'), form = $('#ask'), input = $('#q');
-let busy = false;
-const scroll = () => { log.scrollTop = log.scrollHeight; };
-function add(cls, html){const d=document.createElement('div'); d.className='msg '+cls; d.innerHTML=html; log.appendChild(d); scroll(); return d;}
-function setChips(ids){chips.innerHTML = ids.map(id=>`<button class="chip" data-id="${id}">${esc(LABEL[id]||id)}</button>`).join('');}
-function stream(el, html, done){
-  const tmp = document.createElement('div'); tmp.innerHTML = html;
-  const words = tmp.textContent.replace(/\s+/g,' ').trim().split(' ');
-  if (reduce){el.innerHTML = html; done(); return;}
-  let i = 0; const span = document.createElement('p'); el.innerHTML=''; el.appendChild(span);
-  const tick = () => { i = Math.min(words.length, i + 3); span.textContent = words.slice(0,i).join(' '); scroll();
-    if (i < words.length) setTimeout(tick, 28); else { el.innerHTML = html; done(); } };
-  tick();
-}
-function ask(text, id){
-  if (busy || !text.trim()) return; busy = true;
-  add('me', esc(text.trim()));
-  const r = id ? KB.find(e=>e.id===id) : (answer(text) || MISS);
-  const bot = add('bot', '<span class="typing"><i></i><i></i><i></i></span>');
-  setTimeout(() => stream(bot, r.a + (r.s?`<span class="src">Source: ${esc(r.s)}</span>`:''), () => {busy=false; scroll(); setChips(r.f||[]);}), reduce?0:520);
-}
-form.addEventListener('submit', e => {e.preventDefault(); const v=input.value; input.value=''; ask(v);});
-chips.addEventListener('click', e => {const b=e.target.closest('.chip'); if(!b) return; const id=b.dataset.id; ask(QFOR[id]||LABEL[id]||id, id);});
-add('bot', `<p>Hi, I'm Sujith's AI. Ask me anything about Sujith's experience, projects or skills. I answer only from the resume.</p>`);
-setChips(['intro','projects','fit','active','queue','contact']);
-
-/* dock: the same chat moves into a floating panel once the hero is off screen */
-const chat = $('#chat'), home = $('#chatHome'), dock = $('#dock'), fab = $('#fab');
-const openDock = q => { if (!dock.contains(chat)) dock.appendChild(chat); dock.classList.add('open'); fab.classList.remove('show'); if (q) ask(q.text, q.id); setTimeout(()=>input.focus({preventScroll:true}), 60); };
-const closeDock = () => { dock.classList.remove('open'); home.appendChild(chat); fabCheck(); };
-fab.addEventListener('click', () => openDock());
-$('#close').addEventListener('click', closeDock);
-addEventListener('keydown', e => { if (e.key==='Escape' && dock.classList.contains('open')) closeDock(); });
-let heroOut = false;
-const fabCheck = () => fab.classList.toggle('show', heroOut && !dock.classList.contains('open'));
-new IntersectionObserver(es => { heroOut = !es[0].isIntersecting; fabCheck(); }, {threshold:0.05}).observe(home);
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ask]'); if (!b) return;
-  const q = 'Tell me about the ' + b.dataset.ask;
-  if (heroOut) openDock({text:q}); else { ask(q); }
-});
-document.querySelectorAll('a[href="#assistant"]').forEach(a => a.addEventListener('click', e => { if (heroOut) { e.preventDefault(); openDock(); } }));
-
-/* auto demo: one question answers itself on first view, so visitors see what it does */
-if (!reduce) setTimeout(() => { if (log.children.length === 1 && !heroOut) { const id='intro'; ask(QFOR[id], id); } }, 1800);
-
-/* ---------- page motion ---------- */
-const nav = $('#nav'), menu = $('#menu');
-menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
-document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); }));
-addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 10), {passive:true});
-$('#yr').textContent = new Date().getFullYear();
-
-const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); rvObs.unobserve(e.target);} }), {threshold:.1, rootMargin:'0px 0px -30px 0px'});
-document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
-
-const fmt = (v,d) => v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const numObs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return; numObs.unobserve(e.target);
-  const b = e.target, end = +b.dataset.n, d = +(b.dataset.d||0), s = b.dataset.s||'';
-  if (reduce){ b.textContent = fmt(end,d)+s; return; }
-  const t0 = performance.now();
-  const step = t => { const p = Math.min((t-t0)/1300,1), v = end*(1-Math.pow(1-p,3)); b.textContent = fmt(v,d)+s; if (p<1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}), {threshold:.4});
-document.querySelectorAll('.fig b').forEach(b => numObs.observe(b));
-
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x===t));
-  const f = t.dataset.f;
-  document.querySelectorAll('#grid .card').forEach(c => { c.hidden = f!=='all' && !c.dataset.f.split(' ').includes(f); });
-}));
-
-/* rotating role */
-const ROLES = ['Machine Learning Engineer','Software Engineer','Data Scientist'];
-if (!reduce){ let ri = 0; const rot = $('#rot');
-  setInterval(() => { ri = (ri+1)%ROLES.length; let w = ROLES[ri], k = 0; rot.textContent='';
-    const t = setInterval(() => { rot.textContent = w.slice(0, ++k); if (k>=w.length) clearInterval(t); }, 38); }, 3200); }
-else $('#rot').textContent = ROLES.join(', ');
-
-/* decode: headings resolve out of machine noise as they come into view */
-const GLYPH = '01<>/{}[]#$%&*+=ABCDEFXYZ';
-function decode(el){
-  const nodes = []; const walk = n => n.nodeType === 3 ? (n.nodeValue.trim() && nodes.push(n)) : n.childNodes.forEach(walk); walk(el);
-  const finals = nodes.map(n => n.nodeValue);
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
-  const t0 = performance.now(), dur = 700;
-  const step = t => { const p = Math.min((t - t0)/dur, 1);
-    nodes.forEach((n,k) => { const f = finals[k], keep = Math.floor(f.length*p);
-      n.nodeValue = f.slice(0,keep) + [...f.slice(keep)].map(c => c === ' ' ? ' ' : GLYPH[(Math.random()*GLYPH.length)|0]).join(''); });
-    if (p < 1) requestAnimationFrame(step); else nodes.forEach((n,k) => n.nodeValue = finals[k]); };
-  requestAnimationFrame(step);
-}
-if (!reduce){
-  const decObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ decObs.unobserve(e.target); decode(e.target); } }), {threshold:.6});
-  document.querySelectorAll('.dec').forEach(el => decObs.observe(el));
-}
-
-/* scroll progress, the experience beam, and a soft light that follows the pointer */
-const prog = $('#prog'), beam = $('#beam'), xp = $('#xp'), cur = $('#cursor');
-const onScroll = () => {
-  const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY/h : 0})`;
-  const r = xp.getBoundingClientRect(), p = Math.min(Math.max((innerHeight*.7 - r.top)/r.height, 0), 1);
-  beam.style.height = `calc(${(p*100).toFixed(1)}% - 12px)`;
-};
-addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll, {passive:true}); onScroll();
-const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-let mx = -9999, my = -9999;
-if (fine && !reduce){
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.classList.add('on'); cur.style.transform = `translate(${mx}px,${my}px)`; }, {passive:true});
-  document.addEventListener('pointerleave', () => { cur.classList.remove('on'); mx = my = -9999; });
-  /* project cards tilt toward the pointer and light up under it */
-  $('#grid').addEventListener('pointermove', e => {
-    const c = e.target.closest('.card'); if (!c) return; const r = c.getBoundingClientRect();
-    const x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
-    c.style.setProperty('--mx', (x*100)+'%'); c.style.setProperty('--my', (y*100)+'%');
-    c.style.transform = `perspective(900px) rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*6}deg) translateY(-3px)`;
-  });
-  $('#grid').addEventListener('pointerout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
-}
-
-/* background: a drifting neural network; signals travel along its links like activations moving through layers */
-const cv = $('#bg'), ctx = cv.getContext('2d');
-let W = 0, H = 0, N = [], sig = [], dpr = Math.min(devicePixelRatio || 1, 2), LINK = 150;
-const CY = [34,211,238], VI = [167,139,250], BL = [96,165,250];
-const rgba = (c,a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-function size(){
-  W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-  LINK = W < 600 ? 120 : 155;
-  const n = Math.round(Math.min(105, Math.max(28, W*H/15000)));
-  N = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, r:Math.random()*1.3+1.1, c:Math.random()<.7 ? CY : VI, f:0}));
-  sig = [];
-}
-function near(a){ const o = []; for (const b of N){ if (b !== a){ const d = Math.hypot(a.x-b.x, a.y-b.y); if (d < LINK) o.push(b); } } return o; }
-function fire(from){
-  const a = from || N[(Math.random()*N.length)|0]; if (!a) return; const nb = near(a); if (!nb.length) return;
-  sig.push({a, b:nb[(Math.random()*nb.length)|0], t:0, hop: from ? 1 : 0}); a.f = 1;
-}
-let last = 0, run = true;
-function draw(t){
-  if (!run) return;
-  ctx.clearRect(0,0,W,H);
-  for (const p of N){ p.x += p.vx; p.y += p.vy; if (p.x < -20) p.x = W+20; if (p.x > W+20) p.x = -20; if (p.y < -20) p.y = H+20; if (p.y > H+20) p.y = -20; if (p.f > 0) p.f -= .02; }
-  ctx.lineWidth = 1;
-  for (let i = 0; i < N.length; i++){ const a = N[i];
-    for (let j = i+1; j < N.length; j++){ const b = N[j], dx = a.x-b.x, dy = a.y-b.y; if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
-      const d = Math.hypot(dx,dy); if (d < LINK){ ctx.strokeStyle = rgba(BL, .16*(1-d/LINK)); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
-    const dm = Math.hypot(a.x-mx, a.y-my);
-    if (dm < 190){ ctx.strokeStyle = rgba(CY, .35*(1-dm/190)); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mx,my); ctx.stroke(); }
-  }
-  for (let k = sig.length-1; k >= 0; k--){ const s = sig[k]; s.t += .022;
-    const x = s.a.x + (s.b.x-s.a.x)*s.t, y = s.a.y + (s.b.y-s.a.y)*s.t;
-    const tx = s.a.x + (s.b.x-s.a.x)*Math.max(0,s.t-.25), ty = s.a.y + (s.b.y-s.a.y)*Math.max(0,s.t-.25);
-    const g = ctx.createLinearGradient(tx,ty,x,y); g.addColorStop(0, rgba(CY,0)); g.addColorStop(1, rgba(CY,.9));
-    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(x,y); ctx.stroke(); ctx.lineWidth = 1;
-    ctx.fillStyle = rgba(CY,.95); ctx.beginPath(); ctx.arc(x,y,1.8,0,7); ctx.fill();
-    if (s.t >= 1){ sig.splice(k,1); s.b.f = 1; if (s.hop < 3 && Math.random() < .65 && sig.length < 40) { const nb = near(s.b); if (nb.length) sig.push({a:s.b, b:nb[(Math.random()*nb.length)|0], t:0, hop:s.hop+1}); } }
-  }
-  for (const p of N){
-    if (p.f > 0){ ctx.fillStyle = rgba(p.c, .18*p.f); ctx.beginPath(); ctx.arc(p.x,p.y,p.r+9*p.f,0,7); ctx.fill(); }
-    ctx.fillStyle = rgba(p.c, .45 + .5*p.f); ctx.beginPath(); ctx.arc(p.x,p.y,p.r + p.f*1.2,0,7); ctx.fill();
-  }
-  if (t - last > 380 && sig.length < 26){ last = t; fire(); }
-  requestAnimationFrame(draw);
-}
-size(); addEventListener('resize', size, {passive:true});
-if (!reduce){
-  requestAnimationFrame(draw);
-  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) requestAnimationFrame(draw); });
-} else { draw(0); run = false; }
-}
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/viz.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
