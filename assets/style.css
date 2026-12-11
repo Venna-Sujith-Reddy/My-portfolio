@@ -171,11 +171,12 @@ html.js .page.in .rise{animation:rise .8s var(--ease) both;animation-delay:calc(
 .who span{display:block;font-size:13.5px;color:var(--ink-3);line-height:1.45}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--matsu);box-shadow:0 0 0 0 var(--matsu);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,176,140,.5)}70%{box-shadow:0 0 0 8px rgba(111,176,140,0)}100%{box-shadow:0 0 0 0 rgba(111,176,140,0)}}
-#h-home{font:800 clamp(44px,6.6vw,92px)/.98 var(--disp);letter-spacing:-.01em}
+#h-home{font:800 clamp(38px,6.8vw,104px)/.98 var(--disp);letter-spacing:-.01em}
 #h-home .ln{display:block}
 #h-home .ln:last-child{color:var(--shu)}
 .roles{font:500 13px var(--mono);color:var(--ink-2);margin:18px 0 14px;letter-spacing:.04em;text-transform:uppercase}
-.roles i{color:var(--shu);font-style:normal;padding:0 8px}
+.roles i{color:var(--shu);font-style:normal;padding:0 10px}
+.roles .sc{white-space:nowrap}
 .term{font:400 13px/1.6 var(--mono);color:var(--ink-3);margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .term .pr{color:var(--matsu)}.term .cm{color:var(--gold)}
 .term .car{display:inline-block;width:7px;height:14px;background:var(--shu);vertical-align:-2px;margin-left:3px;animation:caret 1.1s steps(1) infinite}
@@ -453,14 +454,14 @@ html.js #chat:not(.placed){display:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* opening: an ink circle is brushed, the name settles, and the screen parts like shoji doors */
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
-.intro::before,.intro::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:var(--bg);transition:transform 1s var(--swift)}
-.intro::before{left:0;border-right:1px solid var(--line)}
-.intro::after{right:0}
-.intro.out::before{transform:translateX(-101%)}
-.intro.out::after{transform:translateX(101%)}
+.opening{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
+.opening::before,.opening::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:var(--bg);transition:transform 1s var(--swift)}
+.opening::before{left:0;border-right:1px solid var(--line)}
+.opening::after{right:0}
+.opening.out::before{transform:translateX(-101%)}
+.opening.out::after{transform:translateX(101%)}
 .io{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .35s,transform .5s var(--ease)}
-.intro.out .io{opacity:0;transform:scale(.97)}
+.opening.out .io{opacity:0;transform:scale(.97)}
 .io-mark{position:relative;width:clamp(130px,18vw,180px);aspect-ratio:1}
 .io-mark .enso{position:absolute;inset:0;width:100%;height:100%;
   -webkit-mask:conic-gradient(from 30deg,#000 var(--a),transparent 0);mask:conic-gradient(from 30deg,#000 var(--a),transparent 0);--a:0deg;animation:ink 1.15s var(--swift) .15s forwards}
@@ -475,7 +476,7 @@ html.js #chat:not(.placed){display:none}
 @keyframes up{to{transform:none}}
 .io-role{margin:16px 0 0;font:500 11.5px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);opacity:0;animation:fadein .6s var(--ease) 1.7s forwards}
 .io-skip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1;font:400 11px var(--mono);letter-spacing:.12em;color:var(--ink-3);opacity:0;animation:fadein .5s 1s forwards;transition:opacity .3s}
-.intro.out .io-skip{opacity:0!important}
+.opening.out .io-skip{opacity:0!important}
 @keyframes fadein{to{opacity:1}}
 
 /* theme switch: a circle of the new theme grows from the toggle */
@@ -485,7 +486,7 @@ html.js #chat:not(.placed){display:none}
 
 /* no JavaScript: show everything as a normal document */
 html:not(.js) .vz .grow,html:not(.js) .vz .fade,html:not(.js) .vz .drop{opacity:1;transform:none}
-html:not(.js) .fab,html:not(.js) .dock,html:not(.js) .intro,html:not(.js) .tools,html:not(.js) .hint{display:none}
+html:not(.js) .fab,html:not(.js) .dock,html:not(.js) .opening,html:not(.js) .tools,html:not(.js) .hint{display:none}
 
 /* tablets */
 @media (max-width:1180px){
@@ -546,6 +547,44 @@ html:not(.js) .fab,html:not(.js) .dock,html:not(.js) .intro,html:not(.js) .tools
   .scene .art{transition:none}
   #scn *{transform:none!important}
 }
-.intro[hidden]{display:none}
-.intro.out{pointer-events:none}
-html.intro-pending .intro[hidden]{display:grid}
+.opening[hidden]{display:none}
+.opening.out{pointer-events:none}
+html.intro-pending .opening[hidden]{display:grid}
+
+/* home hero: no card, the ink field shows through */
+.sheet.bare{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sheet.bare::before{opacity:.35}
+.hero-copy{position:relative}
+.hero-copy::before{content:"";position:absolute;inset:-12% -18% -12% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 62%,transparent),transparent)}
+.hero-copy .lede{max-width:54ch;font-size:16px}
+html.px-wait #h-home .ln,#h-home.px-on .ln{color:transparent}
+.ink,.pxc{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+html.at-home .ink.live,html.at-home .pxc.live{opacity:1}
+html.at-home .scene .art{opacity:.55}
+.scene .art{transition:transform 1.6s var(--ease),opacity 1s var(--ease)}
+
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0 0;max-width:620px;border-top:1px solid var(--line)}
+.proof div{padding:12px 14px 0 0;border-right:1px solid var(--line);margin-right:14px}
+.proof div:last-child{border-right:0;margin-right:0}
+.proof dt b{display:block;font:800 clamp(20px,2vw,28px)/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}
+.proof dd{margin:6px 0 0;font:400 10.5px/1.35 var(--mono);color:var(--ink-3);letter-spacing:.02em}
+
+.mag{will-change:transform;transition:border-color .25s,color .25s,transform .45s var(--ease)}
+.mag > span{display:inline-block;transition:transform .45s var(--ease)}
+
+.cue{position:absolute;left:50%;bottom:clamp(6px,2vh,18px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;margin:0;
+  font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.cue i{position:relative;width:54px;height:1px;background:var(--line-2);overflow:hidden}
+.cue i::after{content:"";position:absolute;inset:0;background:var(--shu);transform:translateX(-100%);animation:cue 2.4s var(--swift) infinite}
+@keyframes cue{0%{transform:translateX(-100%)}55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+@media (max-width:640px){
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .proof div:nth-child(2){border-right:0;margin-right:0}
+  .cue{display:none}
+  .roles{font-size:11.5px}
+  .roles i{padding:0 6px}
+}
+@media (max-width:1060px){ .sheet.bare{padding-bottom:40px} }
+@media (prefers-reduced-motion:reduce){ .ink,.pxc{display:none} html.px-wait #h-home .ln{color:inherit} }
+html.px-wait #h-home .ln:last-child,#h-home.px-on .ln:last-child{color:transparent}

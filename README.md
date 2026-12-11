@@ -26,6 +26,7 @@ The assistant runs entirely in the visitor's browser. There's no server, no API 
 The site reads like a small book instead of one long scroll. Each section is its own page, and the whole thing can be driven from the keyboard.
 
 - **Opening:** on the first visit an ink circle (ensō) is brushed in, the name settles, a red seal stamps and the screen parts like a pair of shoji doors. Any key or click skips it, and it only plays once per visit.
+- **Home hero:** a live ink field drawn by a WebGL fragment shader (domain warped noise, with level lines that read like a loss landscape) that swirls around the cursor. The name is made of particles sampled from the real heading's letters: they fly in, settle into the type and part around the pointer, then scatter when you leave the page. Role titles decode in, the highlight numbers count up and the buttons lean toward the pointer. Without WebGL or with reduced motion, the plain heading and the still landscape show instead.
 - **Page turns:** the next page is revealed from the edge with a thin vermilion line sweeping across, the old one falls back, and each page's blocks rise in one after another. Section headings settle out of a quick scramble of half width katakana.
 - **Navigation:** arrow keys, Page Up and Page Down, the numbers 1 to 7, the pager at the bottom, a swipe on a phone or a flick of the mouse wheel.
 - **Command menu:** Ctrl+K (⌘K on a Mac) or `/` opens a fuzzy search over every page, every project and a few actions: switch theme, copy my email, ask the assistant, open GitHub or LinkedIn.
