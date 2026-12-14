@@ -561,21 +561,41 @@ function tabList(list, leaf, items, render, prefix) {
 
 /* Experience */
 const XP = [
-  {title: 'Research Intern', meta: 'Aug 2026 to now', org: 'Machine Learning and Quantum Materials, George Mason University', when: 'Aug 2026 to Present',
-   ctx: "NSF-funded project in Prof. Andre Clayborne's group building ML that cuts how many expensive simulation runs a study needs.",
-   pts: ['Built an active learning loop that reached baseline target recall with <b>45% fewer</b> expensive simulation runs (1,090 vs 1,990), across 48 paired experiments on a 3,000-sample pool.',
-     'Built the data pipeline that filters <b>2,409,270</b> raw records down to <b>8,657</b> validated rows (99.6% removed), with validation checks at every stage.',
-     'Traced corrupted labels to an output-parsing bug, fixed it and reran all 48 experiments as SLURM jobs.',
-     'Automated the cluster job workflow, writing the spec and tests first. Wrote the first-author ChemRxiv preprint.']},
-  {title: 'Software Development Engineer Intern', meta: 'Aug 2025 to May 2026', org: 'George Mason University, Mason Capital', when: 'Aug 2025 to May 2026',
-   ctx: "GMU's capital planning office, which tracks building and spending decisions across four campuses.",
-   pts: ['Led development of a <b>four-campus spending analytics application</b> in React and TypeScript, backed by Python and Java services over SQL.',
-     'Deployed and ran the services on <b>AWS EC2</b> and owned the change-review workflow with peer code review.',
-     'Worked in short iterations with non-technical departments, turning their requests into features they used.']},
-  {title: 'Web Development and Applied ML', meta: '2022 to 2024', org: 'Looma AI', when: '2022 to 2024',
-   ctx: 'Built web applications and ML features for client businesses.',
-   pts: ['Built client web applications in Python, Java, JavaScript/TypeScript and SQL, with model predictions wired into their workflows.',
-     'Debugged integration defects between user inputs and model outputs.']}
+  {title: "Research Intern", meta: "Aug 2026 to now", org: "Machine Learning and Quantum Materials, George Mason University", when: "Aug 2026 to Present",
+   ctx: "Prof. Andre Clayborne's group, using ML in place of costly DFT quantum calculations to discover battery organic molecules.",
+   pts: ["<b>Published my own research idea</b> on using ML to replace costly DFT quantum calculations run in Gaussian on HPC, for discovering battery organic molecules.",
+     "Tested machine learning and deep learning models, including GNNs, to find complex patterns in encoded molecules.",
+     "Designed an uncertainty and diversity based active learning loop that picks which molecules need a DFT run, cutting <b>DFT runs by 45%</b> across 48 paired experiments on a 3,000 molecule pool.",
+     "Automated the full HPC workflow on Linux and SLURM, covering job runs, result extraction, visualization, pattern recognition and anomaly detection across the molecule pool.",
+     "Screened <b>2,409,270 molecules</b> collected from up to date chemistry sources worldwide down to <b>8,657 promising candidates</b>, which were tested in experiments.",
+     "Built visualizations of top candidates and anomaly molecules, which have been tested and are now used across different discoveries.",
+     "The approach is being used to build a device that detects zinc and other metals, and I am currently writing the software for this device."]},
+  {title: "Data Scientist Intern", meta: "Aug 2024 to May 2025", org: "George Mason University", when: "Aug 2024 to May 2025",
+   ctx: "Capital spending and funding data across George Mason's four campuses.",
+   pts: ["Turned capital spending data across all four campuses into expenditure and funding insights in SQL and Python, and my insights now guide the university's building and planning decisions.",
+     "Led development of my <b>four-campus spending analytics application</b> with a React and TypeScript front end and Python and Java services over SQL, used by departments to review expenditure anomalies.",
+     "Deployed and ran my services on <b>AWS EC2</b> and owned the change-review workflow, with validation checks and peer code review on every proposed update.",
+     "Built an application that connects all university departments in one place, and a data collection system that gathers data across departments and from students.",
+     "Managed the university's websites and led Canvas and Handshake administration, turning the needs of non-technical departments into features in short iterations."]},
+  {title: "Robotics Engineer Intern", meta: "Aug 2024 to May 2025", org: "George Mason University", when: "Aug 2024 to May 2025",
+   ctx: "The autonomous delivery robot fleet on the Fairfax campus.",
+   pts: ["Kept the autonomous delivery robot fleet running across the Fairfax campus, and traveled to other campuses to set up and support robots on site.",
+     "Tuned camera, lidar and radar perception so the robots reliably detect people, curbs and obstacles.",
+     "Built campus maps and planned delivery routes, handling crosswalks and high traffic paths.",
+     "Wrote and tested robot software in <b>C++ and Python on ROS</b>, and owned the software checks so every update was validated by me before it reached the fleet.",
+     "Monitored robots live, recovered stuck units and stepped in remotely when needed.",
+     "Diagnosed and repaired motors, batteries, sensors and wheels to keep the fleet on the road.",
+     "Analyzed delivery logs to find failure spots, and my fixes improved delivery success rates and times."]},
+  {title: "Software Engineer and Applied Machine Learning Engineer", meta: "2022 to 2024", org: "Looma AI", when: "2022 to 2024",
+   ctx: "Looma AI builds websites, mobile apps, cloud setups and data and AI tools for businesses, healthcare groups and government agencies.",
+   pts: ["Built the company's website and its <b>subscription software platform</b>, used by clients across the US, Europe, Australia, Japan, Singapore and India to run and grow their businesses.",
+     "Shipped production machine learning and deep learning models end to end inside the platform, customizing models for each client's systems.",
+     "Built full stack web applications and REST APIs in Python, Java, JavaScript/TypeScript and SQL, improving them for small and mid-size businesses.",
+     "Built recommendation systems and customer behavior models that turned user data into business insights for clients.",
+     "Built data pipelines tailored to each client type, capturing clickstream and app events for e-commerce, form and appointment data for healthcare groups, and transaction and service records for government agencies, then moved them through REST APIs and ETL jobs into SQL for model training and analytics.",
+     "In 2024, integrated transformer models and fine-tuned private LLMs into the platform for clients.",
+     "Set up model monitoring and data quality checks so client ML features stayed accurate in production.",
+     "Met with international clients every week to understand their business problems, then brought those needs to our weekly team meetings and shipped software changes to solve them."]}
 ];
 tabList($('#xpTabs'), $('#xpLeaf'), XP, x =>
   `<article class="xp"><h3>${esc(x.title)}</h3><p class="org">${esc(x.org)}</p><p class="when">${esc(x.when)}</p>` +
@@ -677,7 +697,7 @@ function answer(qRaw){
   const f = [...e.f]; if (sc[1][0] > sc[0][0]*0.7 && !f.includes(KB[sc[1][1]].id)) f.unshift(KB[sc[1][1]].id);
   return {a:e.a, s:e.s, f:f.slice(0,3)};
 }
-const LABEL = {intro:'30-second summary',roles:'Which roles?',research:'Current role',active:'Biggest result',pipeline:'Data pipeline',debug:'A hard bug',mason:'Mason Capital internship',looma:'Looma AI',xp:'Work history',projects:'What has Sujith built?',binpack:'3D bin packing',pickplace:'Robot pick and place',grasp:'Grasp detection',queue:'The C++ job queue',kv:'Raft key-value store',infer:'Inference service',ranking:'Ranking system',abtest:'A/B test analysis',gnn:'GNN project',scilens:'SciLens',genai:'LLM experience',pubs:'Publications',education:'Education',skills:'Tech stack',languages:'Languages',cloud:'Cloud and DevOps',ds:'Data science work',dsa:'LeetCode',team:'Teamwork',testing:'Testing',fit:'Why hire Sujith?',contact:'How to reach Sujith',bot:'How do you work?'};
+const LABEL = {intro:'30-second summary',roles:'Which roles?',research:'Current role',active:'Biggest result',pipeline:'Data pipeline',debug:'A hard bug',mason:'George Mason internships',looma:'Looma AI',xp:'Work history',projects:'What has Sujith built?',binpack:'3D bin packing',pickplace:'Robot pick and place',grasp:'Grasp detection',queue:'The C++ job queue',kv:'Raft key-value store',infer:'Inference service',ranking:'Ranking system',abtest:'A/B test analysis',gnn:'GNN project',scilens:'SciLens',genai:'LLM experience',pubs:'Publications',education:'Education',skills:'Tech stack',languages:'Languages',cloud:'Cloud and DevOps',ds:'Data science work',dsa:'LeetCode',team:'Teamwork',testing:'Testing',fit:'Why hire Sujith?',contact:'How to reach Sujith',bot:'How do you work?'};
 const QFOR = {intro:'Give me the 30-second summary',projects:'What has Sujith built?',fit:'Why hire Sujith?'};
 const MISS = {a:`<p>I don't have that in the facts I answer from, and I'd rather not guess. Try asking about Sujith's projects, experience, skills or education, or email <a href="mailto:vennasujithreddy4@gmail.com">vennasujithreddy4@gmail.com</a>.</p>`, s:'Not in the resume', f:['intro','projects','skills']};
 
