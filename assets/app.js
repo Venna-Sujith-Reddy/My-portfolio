@@ -1,4 +1,4 @@
-/* Opening, page turning, command menu, theme, project pages and the assistant.
+/* Page turning, command menu, theme, project pages and the assistant.
    Content lives in data.js and the charts in viz.js. */
 (() => {
 'use strict';
@@ -20,15 +20,13 @@ const theme = () => root.dataset.theme === 'light' ? 'light' : 'dark';
 function paintTheme() {
   const t = theme();
   themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-  if (themeMeta) themeMeta.content = t === 'light' ? '#ece8e0' : '#0a0b0f';
+  if (themeMeta) themeMeta.content = t === 'light' ? '#f3f3f0' : '#0b0d10';
 }
 function setTheme(t, from) {
   const apply = () => {
     if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
     try { localStorage.setItem('theme', t); } catch (e) { /* private mode */ }
     paintTheme();
-    if (typeof INK !== 'undefined' && INK) INK.colors();
-    if (typeof PX !== 'undefined' && PX) PX.colors();
   };
   if (document.startViewTransition && !reduce) {
     const r = (from || themeBtn).getBoundingClientRect();
@@ -40,21 +38,6 @@ function setTheme(t, from) {
 const toggleTheme = from => setTheme(theme() === 'light' ? 'dark' : 'light', from);
 themeBtn.addEventListener('click', () => toggleTheme(themeBtn));
 paintTheme();
-
-/* Landscape: load the drawing inline so it takes the theme's colors */
-const art = $('#art');
-if (window.fetch) fetch(art.querySelector('img').getAttribute('src'))
-  .then(r => r.ok ? r.text() : Promise.reject(r.status))
-  .then(t => { if (/^\s*<svg[\s>]/.test(t)) art.innerHTML = t; })
-  .catch(() => { /* the image stays as it is */ });
-if (!reduce && matchMedia('(pointer: fine)').matches) {
-  let tx = 0, ty = 0, queued = false;
-  addEventListener('pointermove', e => {
-    tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1;
-    if (queued) return; queued = true;
-    requestAnimationFrame(() => { queued = false; root.style.setProperty('--mx', tx.toFixed(3)); root.style.setProperty('--my', ty.toFixed(3)); });
-  }, {passive: true});
-}
 
 /* Spotlight that follows the pointer across cards */
 document.addEventListener('pointermove', e => {
@@ -88,218 +71,6 @@ document.addEventListener('click', e => {
 });
 
 
-/* Home hero: a live ink field drawn by a fragment shader. Domain warped
-   noise gives the flowing ink, its level lines read like a loss landscape,
-   and the cursor stirs it. Falls back to the still landscape without WebGL. */
-const INK = (() => {
-  const cv = $('#ink');
-  if (reduce || !cv) return null;
-  let gl = null;
-  try { gl = cv.getContext('webgl', {premultipliedAlpha: true, antialias: false, alpha: true}); } catch (e) { gl = null; }
-  if (!gl) return null;
-  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-  const FS = `precision mediump float;
-uniform vec2 R;uniform float T;uniform vec2 M;uniform float E;uniform float O;
-uniform vec3 A;uniform vec3 B;uniform vec3 C;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
-void main(){
- vec2 uv=gl_FragCoord.xy/R;
- vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
- vec2 m=(M-.5*R)/R.y;
- vec2 dm=p-m;float d=length(dm);
- float sw=exp(-d*d*5.)*(.45+E*1.6);
- float s=sin(sw),c=cos(sw);
- p=m+mat2(c,-s,s,c)*dm;
- float t=T*.045;
- vec2 q=vec2(fbm(p*1.35+vec2(0.,t)),fbm(p*1.35+vec2(5.2,1.3)-t));
- vec2 r=vec2(fbm(p*1.35+3.4*q+vec2(1.7,9.2)+.8*t),fbm(p*1.35+3.4*q+vec2(8.3,2.8)-.6*t));
- float f=fbm(p*1.35+3.*r);
- float ink=smoothstep(.32,.95,f);
- float band=smoothstep(.34,.72,f);
- float ln=(1.-smoothstep(0.,.06,abs(fract(f*15.)-.5)))*band;
- vec3 col=mix(A,B,ink*.32);
- col=mix(col,B,ln*.42);
- float g=clamp(smoothstep(.56,.86,r.x)*exp(-d*1.7)*(.3+E*1.2),0.,1.);
- col=mix(col,C,g*.85);
- float a=.16+.52*ink+ln*.3+g*.55;
- a*=smoothstep(.0,.42,uv.y)*O;
- gl_FragColor=vec4(col*a,a);
-}`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
-  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) return null;
-  const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-  gl.useProgram(pr);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['R', 'T', 'M', 'E', 'O', 'A', 'B', 'C'].forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
-  let k = .5, raf = 0, on = false, t0 = performance.now(), mx = innerWidth * .7, my = innerHeight * .4, sx = mx, sy = my, energy = 0;
-  const hex = v => { v = v.trim().replace('#', ''); if (v.length === 3) v = [...v].map(c => c + c).join(''); const n = parseInt(v, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
-  function colors() {
-    const cs = getComputedStyle(root);
-    gl.uniform3fv(U.A, hex(cs.getPropertyValue('--s2') || '#232E4A'));
-    gl.uniform3fv(U.B, hex(cs.getPropertyValue('--ink') || '#EDE9E1'));
-    gl.uniform3fv(U.C, hex(cs.getPropertyValue('--shu') || '#E5533C'));
-    gl.uniform1f(U.O, theme() === 'light' ? .5 : 1);
-  }
-  function size() {
-    k = Math.min(devicePixelRatio || 1, 2) * (innerWidth > 1400 ? .42 : .5);
-    cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k);
-    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, cv.width, cv.height);
-  }
-  function frame(now) {
-    sx += (mx - sx) * .08; sy += (my - sy) * .08; energy *= .96;
-    gl.uniform1f(U.T, (now - t0) / 1000);
-    gl.uniform2f(U.M, sx * k, (innerHeight - sy) * k);
-    gl.uniform1f(U.E, Math.min(energy, 1));
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    raf = on && !document.hidden ? requestAnimationFrame(frame) : 0;
-  }
-  addEventListener('pointermove', e => {
-    const dx = e.clientX - mx, dy = e.clientY - my;
-    energy = Math.min(1.4, energy + Math.hypot(dx, dy) / 900);
-    mx = e.clientX; my = e.clientY;
-  }, {passive: true});
-  addEventListener('resize', () => { size(); if (!raf) frame(performance.now()); });
-  document.addEventListener('visibilitychange', () => { if (on && !document.hidden && !raf) raf = requestAnimationFrame(frame); });
-  size(); colors(); cv.classList.add('live');
-  return {
-    start() { if (on) return; on = true; raf = requestAnimationFrame(frame); },
-    stop() { on = false; },
-    colors() { colors(); if (!on) frame(performance.now()); }
-  };
-})();
-
-/* The name as particles: sampled from the real heading's glyphs, they fly in,
-   settle into the letters and part around the cursor. The heading stays in
-   the page for screen readers and search; only its paint is handed over. */
-const PX = (() => {
-  const cv = $('#px'), h1 = $('#h-home');
-  const fail = () => { root.classList.remove('px-wait'); return null; };
-  if (reduce || !cv || !cv.getContext) return fail();
-  const cx = cv.getContext('2d');
-  if (!cx) return fail();
-  let W = 0, H = 0, dpr = 1, ps = [], raf = 0, base = null, ready = false, step = 3, sz = 2.6;
-  let mx = -1e4, my = -1e4, calm = 0, pal = [];
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function palette() {
-    const cs = getComputedStyle(root);
-    pal = [cs.getPropertyValue('--ink').trim() || '#EDE9E1', cs.getPropertyValue('--shu').trim() || '#E5533C'];
-  }
-  function sample() {
-    const r = h1.getBoundingClientRect();
-    if (!r.width || !r.height) return false;
-    const cs = getComputedStyle(h1), fsz = parseFloat(cs.fontSize);
-    step = Math.max(2, Math.round(fsz / 26)); sz = step * .86;
-    const oc = document.createElement('canvas');
-    oc.width = Math.ceil(r.width); oc.height = Math.ceil(r.height);
-    const o = oc.getContext('2d');
-    o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    o.textBaseline = 'alphabetic';
-    const lines = [...h1.querySelectorAll('.ln')];
-    const pts = [];
-    lines.forEach((l, li) => {
-      const lr = l.getBoundingClientRect(), txt = l.textContent;
-      const m = o.measureText(txt);
-      const asc = m.fontBoundingBoxAscent || fsz * .88, desc = m.fontBoundingBoxDescent || fsz * .25;
-      const y = lr.top - r.top + (lr.height - (asc + desc)) / 2 + asc;
-      o.clearRect(0, 0, oc.width, oc.height);
-      o.fillStyle = '#000'; o.fillText(txt, lr.left - r.left, y);
-      const d = o.getImageData(0, 0, oc.width, oc.height).data;
-      const y0 = Math.max(0, Math.floor(lr.top - r.top - fsz * .1)), y1 = Math.min(oc.height, Math.ceil(lr.bottom - r.top + fsz * .25));
-      for (let yy = y0; yy < y1; yy += step) for (let xx = 0; xx < oc.width; xx += step) {
-        if (d[(yy * oc.width + xx) * 4 + 3] > 120) pts.push([r.left + xx, r.top + yy, li]);
-      }
-    });
-    if (!pts.length) return false;
-    base = {x: r.left, y: r.top, w: r.width};
-    const old = ps;
-    ps = pts.map((q, i) => {
-      const p = old[i] || {x: q[0], y: q[1], vx: 0, vy: 0, t: 0};
-      p.hx = q[0]; p.hy = q[1]; p.li = q[2]; return p;
-    });
-    return true;
-  }
-  function draw() {
-    cx.clearRect(0, 0, W, H);
-    for (let c = 0; c < pal.length; c++) {
-      cx.fillStyle = pal[c];
-      for (let i = 0; i < ps.length; i++) { const p = ps[i]; if (p.li === c) cx.fillRect(p.x, p.y, sz, sz); }
-    }
-  }
-  function frame(now) {
-    const r = h1.getBoundingClientRect();
-    const ox = r.left - base.x, oy = r.top - base.y;
-    const R = Math.max(70, base.w * .12), R2 = R * R;
-    let moving = 0;
-    for (let i = 0; i < ps.length; i++) {
-      const p = ps[i];
-      if (now < p.t) continue;
-      const tx = p.hx + ox, ty = p.hy + oy;
-      p.vx += (tx - p.x) * .075; p.vy += (ty - p.y) * .075;
-      const ex = p.x - mx, ey = p.y - my, d2 = ex * ex + ey * ey;
-      if (d2 < R2) { const dd = Math.sqrt(d2) || 1, f = (1 - d2 / R2) * 4.2; p.vx += ex / dd * f; p.vy += ey / dd * f; }
-      p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy;
-      if (Math.abs(p.vx) + Math.abs(p.vy) > .05 || Math.abs(tx - p.x) + Math.abs(ty - p.y) > .5) moving++;
-    }
-    draw();
-    calm = moving ? 0 : calm + 1;
-    raf = calm < 20 && !document.hidden ? requestAnimationFrame(frame) : 0;
-  }
-  const wake = () => { calm = 0; if (!raf && ready) raf = requestAnimationFrame(frame); };
-  function assemble(from) {
-    if (!ready) return;
-    const now = performance.now(), cxm = innerWidth / 2, cym = innerHeight / 2;
-    ps.forEach(p => {
-      if (from === 'burst') { const a = Math.random() * 6.283, rr = Math.random() * 60; p.x = cxm + Math.cos(a) * rr; p.y = cym + Math.sin(a) * rr; }
-      else { p.x = Math.random() * innerWidth; p.y = Math.random() * innerHeight; }
-      p.vx = p.vy = 0;
-      p.t = now + ((p.hx - base.x) / base.w) * 520 + Math.random() * 260;
-    });
-    draw(); wake();
-  }
-  function scatter() {
-    if (!ready) return;
-    ps.forEach(p => { const a = Math.random() * 6.283, v = 8 + Math.random() * 16; p.vx += Math.cos(a) * v; p.vy += Math.sin(a) * v - 4; });
-    wake();
-  }
-  addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY;
-    if (!ready || !base) return;
-    const r = h1.getBoundingClientRect();
-    if (mx > r.left - 140 && mx < r.right + 140 && my > r.top - 140 && my < r.bottom + 140) wake();
-  }, {passive: true});
-  addEventListener('mouseout', e => { if (!e.relatedTarget) { mx = my = -1e4; wake(); } });
-  let rt;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (sample()) { ps.forEach(p => { p.x = p.hx; p.y = p.hy; p.vx = p.vy = 0; p.t = 0; }); draw(); } }, 160); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
-  size(); palette();
-  const go1 = () => {
-    if (ready) return;
-    if (!sample()) { fail(); return; }
-    ready = true; h1.classList.add('px-on'); root.classList.remove('px-wait'); cv.classList.add('live');
-    ps.forEach(p => { p.x = p.hx; p.y = p.hy; });
-    if (PX_q) { assemble(PX_q); PX_q = null; } else draw();
-  };
-  let PX_q = null;
-  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fontsReady, new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(go1));
-  return {
-    assemble(from) { if (ready) assemble(from); else PX_q = from; },
-    scatter,
-    colors() { palette(); if (ready) draw(); },
-    refresh() { if (ready && sample()) { ps.forEach(p => { p.x = p.hx; p.y = p.hy; }); draw(); } }
-  };
-})();
-
 /* Buttons that lean toward the pointer */
 if (!reduce && matchMedia('(pointer: fine)').matches) $$('.mag').forEach(b => {
   const inner = b.querySelector('span');
@@ -311,26 +82,21 @@ if (!reduce && matchMedia('(pointer: fine)').matches) $$('.mag').forEach(b => {
   b.addEventListener('pointerleave', () => { b.style.transform = ''; if (inner) inner.style.transform = ''; });
 });
 
-function heroIn(from) {
-  if (INK) INK.start();
-  if (PX) PX.assemble(from || 'scatter');
+function heroIn() {
   countIn($$('.proof b'));
   if (!reduce) $$('#home .roles .sc').forEach((el, k) => setTimeout(() => scramble(el), 350 + k * 160));
 }
-function heroOut() {
-  if (INK) setTimeout(() => { if (!pages[cur] || pages[cur].id !== 'home') INK.stop(); }, 900);
-  if (PX) PX.scatter();
-}
-
 /* Pages */
+const pad = n => String(n).padStart(2, '0');
 const pages = $$('.page');
 const N = pages.length;
 let cur = -1;
 
-pages.forEach(p => {
+/* each page wears a tile like an element in the periodic table */
+pages.forEach((p, i) => {
   const k = document.createElement('span');
-  k.className = 'kanji'; k.setAttribute('aria-hidden', 'true');
-  k.innerHTML = `<b>${p.dataset.kanji}</b><i>${p.dataset.label}</i>`;
+  k.className = 'elem'; k.setAttribute('aria-hidden', 'true');
+  k.innerHTML = `<small>${pad(i + 1)}</small><b>${p.dataset.sym}</b><i>${p.dataset.label}</i>`;
   p.querySelector('.sheet').prepend(k);
 });
 
@@ -340,13 +106,12 @@ dots.innerHTML = pages.map((p, i) =>
 
 const prev = $('#prev'), next = $('#next');
 const label = i => pages[i] ? pages[i].dataset.label : '';
-const pad = n => String(n).padStart(2, '0');
 const entered = new Set();
 const wipe = $('#wipe');
 let running = [];
 
 /* blocks that rise in one after another when a page opens */
-const RISE = '.ph, .lede, .fig, .split, .skills, .sk, .ed, .pub, .sub-h, .aside, .who, .roles, .proof, .term, .cta, .mini, .hint, .chat-home, .contact > *';
+const RISE = '.ph, .lede, .fig, .split, .skills, .sk, .ed, .pub, .sub-h, .aside, .who, .roles, .proof, .term, .cta, .mini, .hint, .contact > *';
 pages.forEach(p => p.querySelectorAll(RISE).forEach((el, k) => { el.classList.add('rise'); el.style.setProperty('--i', k); }));
 function riseIn(page) {
   if (reduce) return;
@@ -355,8 +120,8 @@ function riseIn(page) {
   clearTimeout(page._rise); page._rise = setTimeout(() => page.classList.remove('in'), 2400);
 }
 
-/* headings settle out of a scramble of half width katakana */
-const GLYPHS = '\uFF71\uFF72\uFF73\uFF74\uFF75\uFF76\uFF77\uFF78\uFF79\uFF7A\uFF7B\uFF7C\uFF7D\uFF7E\uFF7F01<>/#';
+/* headings settle out of a scramble of SMILES, the line notation for molecules */
+const GLYPHS = 'CNOcno=#()[]@+-123Li';
 function scramble(el) {
   if (!el || reduce) return;
   const text = el.dataset.text || (el.dataset.text = el.textContent);
@@ -420,8 +185,8 @@ function go(i, how = 'user') {
     scramble(pages[i].querySelector('h2'));
   }
   root.classList.toggle('at-home', id === 'home');
-  if (was >= 0 && pages[was].id === 'home' && id !== 'home') heroOut();
-  if (id === 'home' && how !== 'load') heroIn('scatter');
+  root.dataset.page = id;
+  if (id === 'home' && how !== 'load') heroIn();
   onEnter(id, was);
   placeChat();
 }
@@ -611,7 +376,7 @@ function projectHtml(p) {
   return `<article class="pj"><div><h3>${esc(p.t)}</h3><p class="when">${esc(p.y)}</p>` +
     `<div class="metric"><b>${esc(p.m[0])}</b><span>${esc(p.m[1])}</span></div>` +
     `<p>${esc(p.d)}</p><ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` +
-    `<div class="acts">${link}<button class="askb" data-ask="${esc(p.ask)}"><span class="hanko" aria-hidden="true">問</span>Ask my AI about this</button></div></div>` +
+    `<div class="acts">${link}<button class="askb" data-ask="${esc(p.ask)}"><svg class="node" aria-hidden="true"><use href="#node-ic"/></svg>Ask my AI about this</button></div></div>` +
     (v ? `<figure class="viz spot">${v}<figcaption>Drawn from the project's own results</figcaption></figure>` : '') + '</article>';
 }
 function reposHtml() {
@@ -702,7 +467,7 @@ const QFOR = {intro:'Give me the 30-second summary',projects:'What has Sujith bu
 const MISS = {a:`<p>I don't have that in the facts I answer from, and I'd rather not guess. Try asking about Sujith's projects, experience, skills or education, or email <a href="mailto:vennasujithreddy4@gmail.com">vennasujithreddy4@gmail.com</a>.</p>`, s:'Not in the resume', f:['intro','projects','skills']};
 
 /* Chat window */
-const chat = $('#chat'), home = $('#chatHome'), dock = $('#dock'), fab = $('#fab');
+const chat = $('#chat'), dock = $('#dock'), fab = $('#fab');
 const log = $('#log'), chips = $('#chips'), form = $('#ask'), input = $('#q');
 let busy = false;
 const scroll = () => { log.scrollTop = log.scrollHeight; };
@@ -731,14 +496,11 @@ chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (
 add('bot', `<p>Hi, I'm Sujith's AI. Ask me anything about Sujith's experience, projects or skills. I answer only from the resume.</p>`);
 setChips(['intro', 'projects', 'fit', 'active', 'queue', 'contact']);
 
-/* On wide screens the chat sits on the home page. Everywhere else it
-   waits behind the seal button in the corner. */
-const wide = matchMedia('(min-width: 1061px)');
-const inHome = () => home.contains(chat);
+/* The chat waits behind the button in the corner on every page */
 function placeChat() {
   if (dock.classList.contains('open')) { fab.classList.remove('show'); return; }
-  if (wide.matches && pages[cur] && pages[cur].id === 'home') { if (!inHome()) home.appendChild(chat); fab.classList.remove('show'); }
-  else { if (!dock.contains(chat)) dock.appendChild(chat); fab.classList.add('show'); }
+  if (!dock.contains(chat)) dock.appendChild(chat);
+  fab.classList.add('show');
   chat.classList.add('placed');
 }
 function openDock(q) {
@@ -754,11 +516,10 @@ function closeDock() {
 }
 fab.addEventListener('click', () => openDock());
 $('#close').addEventListener('click', closeDock);
-(wide.addEventListener ? wide.addEventListener('change', placeChat) : wide.addListener(placeChat));
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ask]'); if (!b) return;
   const q = 'Tell me about the ' + b.dataset.ask;
-  if (inHome() && pages[cur].id === 'home') ask(q); else openDock(q);
+  if (dock.classList.contains('open')) ask(q); else openDock(q);
 });
 
 /* Command menu */
@@ -767,17 +528,17 @@ const cmdkOpen = () => !cmdk.hidden;
 let lastFocus = null, shown = [], sel = 0;
 const ACTIONS = [
   {g: 'Actions', t: 'Switch theme', ic: 'T', sub: 'light or dark', run: () => toggleTheme()},
-  {g: 'Actions', t: 'Ask my AI a question', ic: '\u554F', sub: 'resume answers', run: () => openDock()},
+  {g: 'Actions', t: 'Ask my AI a question', ic: '?', sub: 'resume answers', run: () => openDock()},
   {g: 'Actions', t: 'Copy email address', ic: '@', sub: 'vennasujithreddy4@gmail.com', run: () => copy('vennasujithreddy4@gmail.com', 'Email address copied')},
   {g: 'Actions', t: 'Write me an email', ic: '\u2709', run: () => { location.href = 'mailto:vennasujithreddy4@gmail.com'; }},
   {g: 'Actions', t: 'Open GitHub', ic: 'GH', sub: 'Venna-Sujith-Reddy', run: () => open('https://github.com/Venna-Sujith-Reddy', '_blank', 'noopener')},
   {g: 'Actions', t: 'Open LinkedIn', ic: 'in', run: () => open('https://linkedin.com/in/vennasujithreddy', '_blank', 'noopener')},
   {g: 'Actions', t: 'Read the ChemRxiv preprint', ic: 'doi', run: () => open('https://doi.org/10.26434/chemrxiv.15012588/v1', '_blank', 'noopener')},
-  {g: 'Actions', t: 'Replay the opening', ic: '\u9053', run: () => playIntro(true)}
+  {g: 'Actions', t: 'Build the molecule again', ic: '\u232C', sub: 'replay the 3D opening', run: () => { go(0); dispatchEvent(new Event('mol:assemble')); }}
 ];
 const ITEMS = [
-  ...pages.map((p, i) => ({g: 'Pages', t: p.dataset.label, ic: p.dataset.kanji.charAt(0), sub: 'press ' + (i + 1), run: () => go(i)})),
-  ...P.map(p => ({g: 'Projects', t: p.t, ic: '\u4F5C', sub: p.m[0], k: p.tags.join(' ') + ' ' + p.ask, run: () => openProject(p.t)})),
+  ...pages.map((p, i) => ({g: 'Pages', t: p.dataset.label, ic: p.dataset.sym, sub: 'press ' + (i + 1), run: () => go(i)})),
+  ...P.map(p => ({g: 'Projects', t: p.t, ic: 'Pj', sub: p.m[0], k: p.tags.join(' ') + ' ' + p.ask, run: () => openProject(p.t)})),
   ...ACTIONS
 ];
 function match(q, text) {
@@ -802,7 +563,7 @@ function cmdkRender() {
   let g = '', html = '';
   shown.forEach((it, n) => {
     if (!q && it.g !== g) { g = it.g; html += `<li class="grp" role="presentation">${esc(g)}</li>`; }
-    const mono = !/[\u3000-\u9fff]/.test(it.ic);
+    const mono = it.g !== 'Pages';
     html += `<li class="it" role="option" id="ck${n}" data-n="${n}" aria-selected="${n === 0}">` +
       `<span class="ic${mono ? ' m' : ''}" aria-hidden="true">${esc(it.ic)}</span><span>${hl(it.t, it.m && it.m.at)}</span>` +
       (it.sub ? `<span class="sub">${esc(it.sub)}</span>` : '') + '</li>';
@@ -846,42 +607,8 @@ clist.addEventListener('mousemove', e => { const li = e.target.closest('.it'); i
 cmdk.addEventListener('click', e => { if (e.target === cmdk) cmdkClose(); });
 $('#kbtn').addEventListener('click', cmdkShow);
 
-/* Opening: an ink circle, the name, then the screen parts */
-const intro = $('#intro'), ioName = $('#ioName');
-let introOn = false, introT = [];
-function demo() {
-  if (!reduce) setTimeout(() => {
-    if (log.children.length === 1 && inHome() && pages[cur].id === 'home') ask(QFOR.intro, 'intro');
-  }, 1800);
-}
-function endIntro() {
-  if (!introOn) return;
-  introOn = false; introT.forEach(clearTimeout);
-  intro.classList.add('out');
-  try { sessionStorage.setItem('intro', '1'); } catch (e) { /* private mode */ }
-  setTimeout(() => { intro.hidden = true; intro.classList.remove('out'); root.classList.remove('intro-pending'); }, 1050);
-  riseIn(pages[cur]);
-  if (pages[cur].id === 'home') heroIn('burst');
-  scramble(pages[cur].querySelector('h2'));
-}
-function playIntro(force) {
-  if (reduce && !force) return false;
-  if (force) ioName.innerHTML = ioName.innerHTML; /* restarts the letter animation on a replay */
-  intro.classList.remove('out'); intro.hidden = false; introOn = true;
-  introT = [setTimeout(endIntro, 2700)];
-  return true;
-}
-['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, e => {
-  if (!introOn) return;
-  if (ev === 'keydown' && (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta')) return;
-  if (ev === 'keydown' || ev === 'wheel') { e.stopImmediatePropagation(); if (ev === 'keydown') e.preventDefault(); }
-  endIntro();
-}, {capture: true, passive: ev !== 'keydown'}));
-
 /* Start on the page named in the address, or the home page */
 go(fromHash(), 'load');
-let seen = '1';
-try { seen = sessionStorage.getItem('intro'); } catch (e) { /* private mode */ }
-if (!seen && cur === 0 && playIntro(false)) setTimeout(demo, 2700);
-else { root.classList.remove('intro-pending'); riseIn(pages[cur]); if (pages[cur].id === 'home') heroIn('scatter'); demo(); }
+riseIn(pages[cur]);
+if (pages[cur].id === 'home') heroIn();
 })();
